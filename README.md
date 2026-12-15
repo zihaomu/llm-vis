@@ -3,6 +3,10 @@
 [![CI](https://github.com/zihaomu/llm-vis/actions/workflows/ci.yml/badge.svg)](https://github.com/zihaomu/llm-vis/actions/workflows/ci.yml)
 ![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
 
+**[在线学习 Qwen](https://zihaomu.github.io/llm-vis/)** · [对比 27B 和 35B-A3B](https://zihaomu.github.io/llm-vis/#compare) · [探索 Flash-Next](https://zihaomu.github.io/llm-vis/#flash)
+
+从一句没写完的话出发，跟着图看模型怎样读前文、给候选打分，再试试 Qwen4 的第 4 层。用浏览器即可，无需安装或下载模型。
+
 **Weight-Free Recursive LLM Graph Explorer**
 
 > See the model. Follow the tensors. Unfold the operators. No weights required.
