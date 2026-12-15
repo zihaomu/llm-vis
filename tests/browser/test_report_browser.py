@@ -1596,6 +1596,8 @@ def test_qwen_key_controls_fit_without_horizontal_overflow_at_700px(
         _node(page, "Hybrid Decoder").click()
         inspector = page.locator("#inspector-drawer")
         expect(inspector).to_have_attribute("aria-hidden", "false")
+        # aria-hidden changes before the slide-in transition finishes.
+        expect(inspector).to_be_in_viewport(ratio=1)
         box = inspector.bounding_box()
         assert box is not None
         assert box["x"] >= 0
