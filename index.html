@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跟着 Qwen 学模型结构 · llm-vis</title>
+<meta name="description" content="看一句话如何继续生成，比较 Qwen 的稠密层与混合专家。">
+<link rel="icon" href="data:,">
+<style>body{margin:0}</style>
+</head><body>
+<noscript>请启用 JavaScript 查看交互式模型结构。</noscript>
+<style>/* The same lesson is embedded in a standalone site and an English report. */
+html[data-qwen-lesson] body { margin:0 }
+html[data-qwen-lesson] body > header,
+html[data-qwen-lesson] body > main,
+#qwen-learning[hidden] { display:none }
+[data-return-lesson], body > header .status-menu summary, [data-return-lesson] ~ .revision-label { white-space:nowrap; flex:none }
+#qwen-learning {
+  --paper:#fff; --page:#f6f7fb; --ink:#19213b; --soft:#53617a; --line:#dce1ed;
+  --accent:#5541cf; --soft-accent:#f0eefe; --action:#5342d6; --subtle:#f5f6fb;
+  --green:#027366; --mint:#e1f5ed; --ochre:#985113; --sand:#fff1da;
+  --shadow:0 1px 3px #19213b06,0 9px 34px #19213b05;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;
+  min-height:100vh; color:var(--ink); background:var(--page); color-scheme:light;
+}
+html[data-theme=dark] #qwen-learning {
+  --paper:#1b2133; --page:#121726; --ink:#f0f2ff; --soft:#b4bed4; --line:#343e56;
+  --accent:#b9b0ff; --soft-accent:#312f57; --action:#6151de; --subtle:#232b41;
+  --green:#72dfc3; --mint:#183b3d; --ochre:#ffca86; --sand:#413129;
+  --shadow:0 2px 10px #0001; color-scheme:dark;
+}
+#qwen-learning *,
+#qwen-learning *::before,
+#qwen-learning *::after { box-sizing:border-box }
+#qwen-learning svg { width:18px; height:18px; flex:none }
+#qwen-learning p { color:var(--soft); margin:0 }
+#qwen-learning :is(button, a, select, summary) {
+  font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+#qwen-learning button {
+  padding:0; border:none; background:none; border-radius:9px; text-align:inherit;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  transition:background .16s, color .16s, border-color .16s;
+}
+#qwen-learning button:hover { background:var(--subtle); color:var(--accent) }
+#qwen-learning :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+#qwen-learning h1:focus { outline:none }
+#qwen-learning ::selection { background:var(--accent); color:var(--paper) }
+#qwen-learning .ql-wrap { width:min(1040px,calc(100% - 64px)); margin-inline:auto }
+#qwen-learning .ql-bar { background:var(--paper); border-bottom:1px solid var(--line) }
+#qwen-learning .ql-bar .ql-wrap {
+  display:flex; align-items:center; gap:clamp(20px,4vw,80px); min-height:70px;
+  width:min(1200px,calc(100% - 64px)); font-size:14px; font-weight:550;
+}
+#qwen-learning .ql-brand,
+#qwen-learning .ql-actions,
+#qwen-learning nav,
+#qwen-learning .ql-outline { display:flex; align-items:center; gap:10px }
+#qwen-learning .ql-brand { font-weight:750; font-size:19px; letter-spacing:-.55px; white-space:nowrap }
+#qwen-learning .ql-brand svg { width:29px; height:29px; color:var(--accent); stroke-width:2.2 }
+#qwen-learning .ql-actions { margin-left:auto; white-space:nowrap }
+#qwen-learning .ql-outline {
+  border:1px solid var(--line); background:var(--paper); padding:8px 14px; font-size:14px;
+}
+#qwen-learning .ql-outline:hover { border-color:var(--accent); color:var(--accent) }
+#qwen-learning [data-lesson-theme] { width:40px; height:40px; color:var(--soft) }
+#qwen-learning nav { color:var(--soft); align-self:stretch; gap:clamp(8px,1.5vw,26px) }
+#qwen-learning nav button { position:relative; padding:0 6px; border-radius:0; white-space:nowrap; height:100% }
+#qwen-learning nav button[aria-current] { color:var(--accent); font-weight:700 }
+#qwen-learning nav button[aria-current]::after {
+  content:""; position:absolute; inset:auto 3px -1px; height:3px; background:currentColor; border-radius:3px;
+}
+#qwen-learning nav span { font:550 12px var(--mono) }
+#qwen-learning .ql-main { padding-block:clamp(28px,5vh,64px) 32px }
+#qwen-learning .ql-heading { margin-bottom:26px }
+#qwen-learning h1 {
+  font-size:clamp(28px,3.3vw,42px); line-height:1.32; font-weight:760;
+  letter-spacing:-.03em; white-space:normal; overflow:visible; text-wrap:balance; margin:12px 0 8px;
+}
+#qwen-learning h1 span { color:var(--accent) }
+#qwen-learning .ql-heading p { font-size:16px }
+#qwen-learning .ql-identity { font-size:14px; color:var(--soft) }
+#qwen-learning .ql-identity strong { color:var(--accent); margin-left:4px }
+#qwen-learning .ql-picker { display:inline-flex; align-items:center; color:var(--accent); position:relative }
+#qwen-learning .ql-picker select {
+  appearance:none; border:1px solid var(--line); border-radius:8px; background:var(--paper);
+  font-size:14px; font-weight:650; padding:5px 30px 5px 12px;
+}
+#qwen-learning .ql-picker svg { position:absolute; right:8px; pointer-events:none }
+#qwen-learning .ql-picker select:hover { border-color:currentColor }
+#qwen-learning .ql-sheet {
+  box-shadow:var(--shadow); background:var(--paper); border:1px solid var(--line);
+  border-radius:20px; padding:clamp(20px,3vw,36px);
+}
+#qwen-learning .ql-example { display:flex; align-items:center; justify-content:center; gap:18px }
+#qwen-learning .ql-example span { color:var(--soft); font-size:14px }
+#qwen-learning .ql-example strong { font-size:clamp(20px,2.1vw,28px); font-weight:600; letter-spacing:.02em }
+#qwen-learning mark { border-radius:4px; padding:1px 3px; color:var(--accent); background:var(--soft-accent) }
+#qwen-learning .ql-example i { margin-left:-13px; height:28px; width:2px; background:var(--accent) }
+#qwen-learning .ql-flow {
+  display:grid; grid-template-columns:repeat(5,1fr); gap:13px clamp(14px,2.4vw,34px);
+  padding-block:26px;
+}
+#qwen-learning .ql-region { display:flex; align-items:center; gap:10px; color:var(--soft); font-size:13px }
+#qwen-learning .ql-region:nth-child(2) { grid-column:span 3; color:var(--accent); font-weight:650 }
+#qwen-learning .ql-region::before,
+#qwen-learning .ql-region::after {
+  content:""; flex:auto; height:7px; align-self:center; margin-top:6px;
+  border-top:1px solid var(--line);
+}
+#qwen-learning .ql-region::before { border-left:1px solid var(--line); border-top-left-radius:4px }
+#qwen-learning .ql-region::after { border-right:1px solid var(--line); border-top-right-radius:4px }
+#qwen-learning .ql-flow button {
+  display:flex; position:relative; flex-direction:column; gap:2px; padding:16px 2px;
+  border-radius:12px; border:1px solid transparent; font-size:14px; color:var(--soft);
+}
+#qwen-learning .ql-flow button[aria-pressed=true] {
+  color:var(--accent); background:var(--soft-accent); border-color:var(--accent);
+}
+#qwen-learning .ql-flow button:hover { border-color:currentColor }
+#qwen-learning .ql-flow strong { font-size:18px; color:var(--ink) }
+#qwen-learning .ql-flow button[aria-pressed=true] strong { color:inherit }
+#qwen-learning .ql-flow button svg { width:76px; height:60px; margin-bottom:8px; color:var(--accent) }
+#qwen-learning .ql-flow button:is([data-stage="0"], [data-stage="4"]) svg { color:var(--green) }
+#qwen-learning .ql-where { display:none }
+#qwen-learning .ql-fill { fill:currentColor; fill-opacity:.22 }
+#qwen-learning .ql-paper { fill:var(--paper) }
+#qwen-learning .ql-flow button:not(:last-child)::after {
+  content:"→"; font-size:23px; line-height:1; color:var(--soft);
+  position:absolute; left:calc(100% + clamp(7px,1.2vw,17px)); transform:translateX(-50%); top:36%;
+}
+#qwen-learning .ql-detail {
+  display:flex; gap:20px; justify-content:flex-start; align-items:flex-start;
+  background:var(--subtle); padding:20px 24px; border-radius:12px;
+}
+#qwen-learning .ql-detail strong { display:block; margin-bottom:4px; font-size:16px }
+#qwen-learning .ql-detail p { min-height:3.3em; max-width:48em }
+#qwen-learning .ql-counter { font:650 18px/1.6 var(--mono); color:var(--accent); white-space:nowrap }
+#qwen-learning .ql-counter small { color:var(--soft); font-size:13px; font-weight:400 }
+#qwen-learning .ql-foot, #qwen-learning .ql-sources {
+  display:flex; justify-content:space-between; gap:16px; align-items:center;
+  margin-top:22px; color:var(--soft); font-size:14px;
+}
+#qwen-learning .ql-cta {
+  background:var(--action); font-size:15px; min-height:48px; color:white;
+  padding:11px 22px; gap:14px; font-weight:650; white-space:nowrap;
+}
+#qwen-learning .ql-cta:hover { color:white; background:#4535bc }
+#qwen-learning .ql-sources { flex-wrap:wrap; justify-content:flex-start; font-size:13px; margin-top:14px }
+#qwen-learning .ql-sources a { display:inline-flex; align-items:center; gap:4px; text-decoration:none }
+#qwen-learning .ql-sources a:hover { color:var(--accent); text-decoration:underline }
+#qwen-learning .ql-sources svg { width:14px; height:14px }
+@media (max-width:960px) {
+  #qwen-learning .ql-wrap, #qwen-learning .ql-bar .ql-wrap { width:calc(100% - 40px) }
+  #qwen-learning .ql-bar .ql-wrap { font-size:13px; gap:12px }
+  #qwen-learning .ql-actions { gap:4px }
+  #qwen-learning .ql-flow button { font-size:12px; padding-inline:0 }
+  #qwen-learning .ql-flow strong { font-size:16px }
+  #qwen-learning .ql-flow button:not(:last-child)::after { font-size:16px }
+  #qwen-learning nav span { display:none }
+}
+@media (max-width:760px) {
+  #qwen-learning .ql-bar .ql-wrap { flex-wrap:wrap; padding-top:10px; gap:6px }
+  #qwen-learning nav { order:3; height:43px; width:100%; justify-content:space-between; gap:0 }
+  #qwen-learning nav button { padding:0 2px; font-size:13px }
+  #qwen-learning .ql-flow button svg { width:54px; height:50px }
+  #qwen-learning .ql-flow button { font-size:12px }
+  #qwen-learning .ql-main { padding-block:24px }
+  #qwen-learning .ql-sheet { padding:16px }
+  #qwen-learning .ql-heading p { font-size:14px }
+  #qwen-learning .ql-detail { gap:12px; padding:16px }
+}
+@media (max-width:659px) {
+  #qwen-learning .ql-wrap, #qwen-learning .ql-bar .ql-wrap { width:calc(100% - 32px) }
+  #qwen-learning .ql-heading { margin-bottom:18px }
+  #qwen-learning .ql-example { flex-wrap:wrap; justify-content:flex-start; gap:5px }
+  #qwen-learning .ql-example span { width:100%; font-size:12px }
+  #qwen-learning .ql-example strong { font-size:clamp(16px,4.8vw,22px) }
+  #qwen-learning .ql-example i { margin-left:0; height:22px }
+  #qwen-learning .ql-flow { display:flex; flex-direction:column; gap:12px; padding-block:18px }
+  #qwen-learning .ql-region { display:none }
+  #qwen-learning .ql-flow button {
+    display:grid; grid-template-columns:58px 1fr auto; grid-template-rows:auto auto;
+    justify-items:start; column-gap:14px; padding:8px 12px; font-size:13px;
+  }
+  #qwen-learning .ql-flow button svg { grid-area:1 / 1 / 3 / 2; margin:0; height:44px }
+  #qwen-learning .ql-flow .ql-where { display:block; grid-area:1 / 3; font-size:12px }
+  #qwen-learning .ql-flow button:not(:last-child)::after {
+    content:"↓"; font-size:15px; top:calc(100% + 7px); left:39px; transform:translate(-50%,-50%);
+  }
+  #qwen-learning .ql-foot { flex-direction:column-reverse; align-items:stretch; font-size:13px }
+  #qwen-learning .ql-counter { display:none }
+  #qwen-learning .ql-detail p { font-size:14px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #qwen-learning button { transition:none }
+}
+
+/* Keep the course return available while the inspector is open. */
+body > header [data-return-lesson] { font-size:13px }
+body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-label) { display:none }
+@media (max-width:1180px) {
+  body > header [data-return-lesson] ~ h1 { display:none }
+  body > header:has([data-return-lesson]) .global-search { width:16vw }
+}
+@media (max-width:1010px) {
+  body > header:has([data-return-lesson]) { flex-direction:column; z-index:22 }
+  body > header:has([data-return-lesson]) .primary-controls { width:100%; flex-wrap:wrap; justify-content:start }
+  body > header:has([data-return-lesson]) .identity { align-self:start }
+  body > header [data-return-lesson] { max-width:calc(100vw - 20px); white-space:normal }
+  body:has([data-return-lesson]) .workspace-drawer { top:var(--ql-report-top,54px) }
+}
+#qwen-learning .ql-groups { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+#qwen-learning .ql-groups label { color:var(--soft); font-size:14px }
+#qwen-learning .ql-groups select {
+  background:var(--paper); border:1px solid var(--line); border-radius:8px;
+  font-weight:600; padding:5px 8px; margin-inline:5px; color:var(--ink);
+}
+#qwen-learning .ql-stripe { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-block:20px }
+#qwen-learning .ql-stripe button {
+  display:flex; flex-direction:column; gap:2px; padding:12px 4px; font-weight:500; font-size:13px;
+  border:1px solid var(--line); color:var(--green); background:var(--paper);
+}
+#qwen-learning .ql-stripe button:not([data-kind=linear]) { color:var(--accent) }
+#qwen-learning .ql-stripe button[aria-pressed=true] { background:var(--mint); border-color:currentColor }
+#qwen-learning .ql-stripe button:not([data-kind=linear])[aria-pressed=true] { background:var(--soft-accent) }
+#qwen-learning .ql-stripe button:hover { border-color:currentColor }
+#qwen-learning .ql-stripe strong { font-size:16px }
+#qwen-learning .ql-focus { padding-top:20px; border-top:1px solid var(--line) }
+#qwen-learning .ql-focus > strong { font-size:19px }
+#qwen-learning .ql-row { display:grid; grid-template-columns:105px 1fr; padding-block:11px; gap:12px }
+#qwen-learning .ql-row span {
+  color:var(--green); background:var(--mint); text-align:center; padding:4px 8px;
+  border-radius:6px; align-self:start; font-size:14px; font-weight:650;
+}
+#qwen-learning .ql-row strong { font-size:16px }
+#qwen-learning .ql-row p { margin-top:3px }
+#qwen-learning .ql-row:last-child span { color:var(--ochre); background:var(--sand) }
+#qwen-learning .ql-more { margin-top:12px; border-top:1px solid var(--line); padding-top:15px }
+#qwen-learning .ql-more summary { color:var(--accent); font-weight:600; font-size:14px }
+#qwen-learning .ql-more p { margin-top:10px }
+@media (max-width:659px) {
+  #qwen-learning .ql-groups { font-size:13px }
+  #qwen-learning .ql-stripe { gap:6px; margin-block:14px }
+  #qwen-learning .ql-stripe button { font-size:12px; padding:9px 1px }
+  #qwen-learning .ql-stripe strong { font-size:clamp(11px,3.3vw,14px) }
+  #qwen-learning .ql-row { grid-template-columns:1fr; gap:6px; font-size:14px }
+  #qwen-learning .ql-row span { justify-self:start; padding:2px 8px; font-size:13px }
+  #qwen-learning .ql-row strong { font-size:15px }
+}
+
+/* Same-generation comparison. Both columns share the same selected layer. */
+#qwen-learning .ql-foot > span:first-child { margin-right:auto }
+#qwen-learning .ql-heading:has(+ .ql-pair) h1 { margin-top:0 }
+#qwen-learning .ql-sheet.ql-pair { padding:clamp(14px,2vw,24px) }
+#qwen-learning .ql-switches { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+#qwen-learning .ql-switch { display:flex; padding:4px; border-radius:10px; background:var(--subtle) }
+#qwen-learning .ql-switch button {
+  padding:6px 15px; color:var(--soft); font-size:14px; font-weight:550;
+  min-height:34px; border-radius:7px;
+}
+#qwen-learning .ql-switch [aria-pressed=true] {
+  background:var(--paper); color:var(--accent); box-shadow:0 1px 6px #0b153a18;
+}
+#qwen-learning .ql-switch button:hover { color:var(--accent) }
+#qwen-learning .ql-tabs,
+#qwen-learning .ql-columns {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(16px,3vw,36px);
+}
+#qwen-learning .ql-tabs { margin-top:18px }
+#qwen-learning .ql-tabs button {
+  padding:10px; font-size:17px; border-radius:9px;
+  background:var(--subtle); color:var(--soft); border:1px solid transparent;
+}
+#qwen-learning .ql-tabs button[aria-pressed=true] {
+  background:var(--soft-accent); color:var(--accent); border-color:currentColor;
+}
+#qwen-learning .ql-tabs button:hover { border-color:currentColor }
+#qwen-learning .ql-tabs small { font-size:12px; font-weight:500; margin-left:6px }
+#qwen-learning .ql-column {
+  display:grid; grid-template-rows:auto auto auto 1fr;
+  padding-inline:10px;
+}
+#qwen-learning .ql-amount {
+  padding:16px 0 12px; display:flex; flex-wrap:wrap; align-items:baseline;
+  gap:5px 12px; color:var(--soft); font-size:14px;
+}
+#qwen-learning .ql-amount strong { font-size:26px; color:var(--ink); line-height:1.25; font-weight:700 }
+#qwen-learning .ql-meter, #qwen-learning .ql-no-value { width:100%; height:8px; margin-top:4px; border-radius:4px }
+#qwen-learning .ql-meter { background:var(--subtle) }
+#qwen-learning .ql-meter i { display:block; height:100%; background:var(--accent); border-radius:4px }
+
+#qwen-learning .ql-facts { color:var(--soft); font-size:14px; padding-bottom:12px }
+#qwen-learning .ql-facts + .ql-facts { border-top:1px solid var(--line); padding-top:10px }
+#qwen-learning .ql-facts strong { color:var(--ink); font-size:16px }
+#qwen-learning .ql-facts small {
+  display:inline-flex; font-size:13px; font-weight:600; padding:2px 7px;
+  background:var(--mint); color:var(--green); border-radius:5px; margin:0 10px 5px 0;
+}
+#qwen-learning .ql-facts:last-child small { background:var(--sand); color:var(--ochre) }
+#qwen-learning .ql-facts p { text-wrap:pretty }
+#qwen-learning .ql-mini { display:inline-flex; gap:4px; margin-right:10px }
+#qwen-learning .ql-mini i { width:14px; height:10px; border-radius:2px; background:var(--green) }
+#qwen-learning .ql-mini i:not([data-kind=linear]) { background:var(--accent) }
+#qwen-learning .ql-mini i.ql-selected { outline:1px solid var(--ink); outline-offset:1px }
+#qwen-learning .ql-tip { padding:15px 20px; background:var(--soft-accent); border-radius:10px; line-height:1.75; font-size:14px }
+#qwen-learning .ql-tip strong { color:var(--accent) }
+@media(max-width:760px) {
+  #qwen-learning .ql-switch button { padding:6px 11px; font-size:13px }
+  #qwen-learning .ql-tabs button { flex-direction:column; gap:0; font-size:15px }
+  #qwen-learning .ql-tabs small { margin:0 }
+  #qwen-learning .ql-column { padding-inline:2px }
+  #qwen-learning .ql-facts strong { font-size:15px }
+  #qwen-learning .ql-foot { flex-wrap:wrap; gap:10px }
+}
+@media(max-width:659px) {
+  #qwen-learning .ql-switches { display:grid; grid-template-columns:1fr; gap:8px }
+  #qwen-learning .ql-switch button { flex:1; padding:6px 0 }
+  #qwen-learning .ql-columns { display:block }
+  #qwen-learning .ql-column[data-chosen=false] { display:none }
+  #qwen-learning .ql-tabs { gap:6px; margin-top:12px }
+  #qwen-learning .ql-tabs button { padding:9px 2px; font-size:clamp(11px,3.2vw,15px); overflow-wrap:anywhere }
+  #qwen-learning .ql-tabs small { font-size:11px }
+  #qwen-learning .ql-tip { padding:13px }
+  #qwen-learning .ql-facts:last-child { min-height:98px }
+  #qwen-learning .ql-facts small { margin-right:6px }
+  #qwen-learning .ql-foot .ql-outline[data-open-graph] { white-space:normal; text-align:center }
+}
+
+#qwen-learning .ql-extras {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+  margin-top:15px; font-size:14px;
+}
+#qwen-learning .ql-extras > div { border-radius:10px; padding:16px; background:var(--subtle) }
+#qwen-learning .ql-extras p { margin-top:4px }
+#qwen-learning .ql-extras + p { font-size:14px }
+@media(max-width:760px) {
+  #qwen-learning .ql-extras { grid-template-columns:1fr; gap:8px }
+}
+@media(max-width:374px) {
+  #qwen-learning nav button { font-size:12px; padding:0 }
+}
+
+/* Keep the answer out of the DOM until the learner asks for it. */
+#qwen-learning .ql-puzzle {
+  display:grid; grid-template-columns:minmax(160px,1.7fr) repeat(4,minmax(0,1fr));
+  align-items:center; gap:12px;
+}
+#qwen-learning .ql-puzzle + .ql-puzzle { margin-top:16px }
+#qwen-learning .ql-puzzle div {
+  background:var(--mint); color:var(--green); border-radius:9px;
+  font-size:13px; padding:11px 2px; text-align:center;
+}
+#qwen-learning .ql-puzzle div strong { display:block; font-size:16px }
+#qwen-learning .ql-puzzle div:not([data-reader=linear]) { color:var(--accent); background:var(--soft-accent) }
+#qwen-learning .ql-puzzle div[data-reader=hidden] { border:1px dashed currentColor; background:var(--paper) }
+#qwen-learning .ql-answers, #qwen-learning .ql-solution {
+  margin-top:24px; padding-top:24px; border-top:1px solid var(--line);
+}
+#qwen-learning .ql-answers { display:grid; gap:12px; grid-template-columns:repeat(3,1fr) }
+#qwen-learning .ql-answers button { min-height:48px; text-align:center }
+#qwen-learning .ql-answers button[aria-pressed=true] {
+  background:var(--soft-accent); color:var(--accent); border-color:currentColor;
+}
+#qwen-learning .ql-solution > strong { color:var(--accent); display:block; font-size:21px }
+#qwen-learning .ql-solution .ql-row:first-of-type { margin-top:10px }
+#qwen-learning button.ql-cta[disabled] { color:var(--soft); background:var(--line); cursor:default }
+@media(max-width:760px) {
+  #qwen-learning .ql-puzzle { gap:6px; grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #qwen-learning .ql-puzzle > strong { grid-column:span 4 }
+  #qwen-learning .ql-puzzle div strong { font-size:clamp(11px,3.3vw,15px) }
+  #qwen-learning .ql-answers { grid-template-columns:1fr; gap:8px }
+  #qwen-learning .ql-answers button { min-height:44px }
+}
+</style><div id="qwen-learning" lang="zh-CN"></div><script type="application/json" id="qwen-facts">{"mode":"site","current":"q36-27b","models":[{"id":"q36-27b","name":"Qwen3.6-27B","layers":64,"width":5120,"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":0,"top_k":0,"shared":0,"decoder_parameters":24353196544,"total":27,"active":null,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.6-27B/blob/1cda14dd71a3f47115850eb790f416f165da1cb5/README.md#model-overview","revision":"1cda14dd71a3f47115850eb790f416f165da1cb5","report":"./reports/q36-27b/"},{"id":"q36-35b","name":"Qwen3.6-35B-A3B","layers":40,"width":2048,"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/README.md#model-overview","revision":"345d467b117d1fd5eda9b879a5988de9ae5f47a7","report":"./reports/q36-35b/"},{"id":"q38-27b","name":"Qwen3.8-27B","layers":64,"width":5120,"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":0,"top_k":0,"shared":0,"decoder_parameters":24353196544,"total":27,"active":null,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.8-27B/blob/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md#model-overview","revision":"1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0","report":"./reports/q38-27b/"},{"id":"q35-35b","name":"Qwen3.5-35B-A3B","layers":40,"width":2048,"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/2508b2437e382c605eb0fc52b83f5545960f6b4a/README.md#model-overview","revision":"2508b2437e382c605eb0fc52b83f5545960f6b4a","report":"./reports/q35-35b/"},{"id":"flash-next","name":"Qwen3.8-Flash-Next","layers":48,"width":2560,"pattern":["linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa"],"experts":512,"top_k":10,"shared":1,"decoder_parameters":null,"total":125,"active":6,"ngram_extra_b":51,"mtp_extra_b":4,"source":"https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/README.md#model-overview","revision":"812d96e10a0dd82b69d749e68693698cf6c36daa","report":"./reports/flash-next/"},{"id":"q4-35b","name":"Qwen4-35B-A3B","layers":40,"width":2048,"pattern":["linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":20,"mtp_extra_b":2,"source":"https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#model-overview","revision":"c93e56b88723044caa5fb44d752795e41f7a0cc8","report":"./reports/q4-35b/"}]}</script><script>// All model facts come from the pinned, adapter-verified catalog.
+(() => {
+  "use strict";
+  const root = document.getElementById("qwen-learning");
+  const lesson = JSON.parse(document.getElementById("qwen-facts").textContent);
+  const site = lesson.mode === "site";
+  const siteReport = lesson.mode === "site-report";
+  const indexFile = location.protocol === "file:" ? "index.html" : "";
+  const catalog = new Map(lesson.models.map(model => [model.id, model]));
+  const original = catalog.get(lesson.current);
+  const html = document.documentElement;
+  const back = document.querySelector("[data-return-lesson]");
+  const query = new URLSearchParams(location.search);
+  const escape = text => String(text).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"})[c]);
+  const format = n => n.toLocaleString("en-US");
+  const svg = (paths, box = "0 0 24 24") =>
+    `<svg viewBox="${box}" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${paths}</svg>`;
+  const arrow = svg('<path d="M4 12h16m-6-6 6 6-6 6"/>');
+  const expand = svg('<path d="M6 18 18 6M7 6h11v11"/>');
+  const logo = svg('<path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>');
+  const steps = {
+    flow:{name:"生成流程",render:flow},
+    layers:{name:"读懂一层",render:layers},
+    compare:{name:"同代对照",render:compare}
+  };
+  if (!catalog.has("q36-27b") || !catalog.has("q36-35b")) delete steps.compare;
+  if (catalog.get("flash-next")?.pattern[3] === "qsa") steps.flash = {name:"Flash-Next",render:flash};
+  const q4 = catalog.get("q4-35b"), predecessor = catalog.get("q36-35b");
+  if (q4?.pattern[3] === "qsa" && predecessor?.pattern[3] === "full" &&
+      ["layers","width","experts","top_k","shared"].every(key => q4[key] === predecessor[key]))
+    steps.transfer = {name:"迁移练习",render:transfer};
+  let state;
+  const model = () => catalog.get(state.model);
+  const get = selector => root.querySelector(selector);
+
+  // The original graph owns the theme in an offline report. For the standalone
+  // guide share its preference, including when storage is blocked on file URLs.
+  const storageKey = "llm-vis-theme";
+  if (site) {
+    let saved;
+    try { saved = localStorage.getItem(storageKey); } catch {}
+    html.dataset.theme = ["dark", "light"].includes(saved) ? saved :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
+  function paintTheme() {
+    const button = get("[data-lesson-theme]");
+    if (!button) return;
+    const dark = html.dataset.theme === "dark";
+    button.innerHTML = dark
+      ? svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>')
+      : svg('<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>');
+    button.title = dark ? "切换浅色" : "切换深色";
+    button.setAttribute("aria-label", button.title);
+  }
+  function toggleTheme() {
+    if (!site) return document.getElementById("theme-toggle").click();
+    html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(storageKey, html.dataset.theme); } catch {}
+    paintTheme();
+  }
+  window.addEventListener("llm-vis:theme-change", paintTheme);
+
+  function source(m) {
+    return /^https:\/\/huggingface\.co\//.test(m.source)
+      ? `<a href="${escape(m.source)}" rel="noopener noreferrer" target="_blank">
+           ${escape(m.name)} 模型卡 ${expand}</a>` : "";
+  }
+  function modelPicker(m) {
+    if (!site) return `<span class="ql-identity">${lesson.local ? "本地配置 · 匹配样例" :
+      "当前报告"} <strong>${escape(m.name)}</strong></span>`;
+    return `<label class="ql-picker">
+      <select aria-label="切换模型" data-lesson-model>${lesson.models.map(item =>
+        `<option value="${escape(item.id)}" ${item === m ? "selected" : ""}>${escape(item.name)}</option>`
+      ).join("")}</select>${svg('<path d="m7 10 5 5 5-5"/>')}</label>`;
+  }
+  function toolbar(m) {
+    const graph = (state.step !== "transfer" || state.revealed) && (site ? m.report : true);
+    const jump = !site && ["flash","compare","transfer"].includes(state.step) ? "看原报告" : "深入看结构";
+    return `<div class="ql-bar"><div class="ql-wrap">
+      <div class="ql-brand">${logo} LLM-Vis</div>
+      <nav aria-label="学习步骤">${Object.entries(steps).map(([key, {name}], i) =>
+        `<button data-step="${key}" ${key === state.step ? 'aria-current="step"' : ""}>
+           <span>0${i + 1}</span>${name}</button>`
+      ).join("")}</nav>
+      <div class="ql-actions">
+        <button data-lesson-theme></button>
+        ${graph ? `<button data-overview-graph class="ql-outline">${jump} ${expand}</button>` : ""}
+      </div>
+    </div></div>`;
+  }
+
+  // Five schematic glyphs. No token IDs, scores or sampled text are produced.
+  const glyphs = [
+    '<rect x="13" y="8" width="54" height="24" rx="5"/><path d="M22 17h36M22 23h23M40 32v9M18 41h44"/>'
+      + [11,33,55].map(x => `<rect x="${x}" y="41" width="14" height="14" rx="3" class="ql-fill"/>`).join(""),
+    Array.from({length: 4}, (_, row) => Array.from({length: 5}, (_, col) =>
+      `<rect x="${11+12*col}" y="${8+12*row}" width="9" height="9" rx="2"
+         fill="currentColor" stroke="none" opacity="${[.25,.5,.9,.35,.7][(col+row*3)%5]}"/>`
+    ).join("")).join(""),
+    [21, 11, 1].map((y, i) =>
+      `<path transform="translate(0 ${y})" d="m6 18 34-16 34 16-34 16Z" class="ql-paper"/>
+       <path transform="translate(0 ${y})" d="m6 18 34-16 34 16-34 16Z" stroke="none"
+             fill="currentColor" opacity="${[.16,.32,.86][i]}"/>`).join(""),
+    [16,40,29,20].map((h, i) =>
+      `<rect x="${13+15*i}" y="${50-h}" width="9" height="${h}" rx="2" class="ql-fill"/>`
+    ).join("") + '<path d="M8 55h64"/>',
+    '<path d="M10 14h53m-53 10h39M10 34h29"/><rect x="45" y="29" width="20" height="16" rx="3" class="ql-fill"/>'
+      + '<path d="M70 27v21M52 54H21V42m-5 5 5-5 5 5"/>'
+  ];
+  function flow(m) {
+    const stages = [
+      ["文字输入", "分词器给片段编号", "什么是 token？",
+        "把文字切成小段，每段叫一个 token。它可能比一个汉字更短或更长。模型外的分词器把这些小段换成编号。"],
+      ["查表取向量", "用一组数表示片段", "数字怎样表示文字？",
+        `每个编号指向一行训练好的数。这张表叫词嵌入表。这个模型用 ${format(m.width)} 个数表示一个位置。`],
+      [`${m.layers} 层解码`, "读前文，再加工", "为什么要经过这么多层？",
+        `“带”所在位置要结合前面的“下雨”。每层读一次前文，再加工得到的信息。${m.layers} 层一起为这一步打分做准备。`],
+      ["候选打分", "为词表中每项打分", "分数从哪里来？",
+        "整理最后一个位置的表示，再让输出层给词表中的候选逐个打分。此时还没有选出下一段。"],
+      ["下一 token", "按策略选出并接上", "谁把下一段接上去？",
+        "模型外的生成程序根据分数和策略选一个 token，接到末尾。再写一段时，模型通常会复用前面已经保存的信息。"]
+    ];
+    const i = state.stage;
+    return `<div class="ql-heading">${modelPicker(m)}
+      <h1 tabindex="-1">Qwen 怎样预测<span>下一个 token</span>？</h1>
+      <p>把一句没写完的话交给模型，看看它怎样打分。</p>
+    </div>
+    <div class="ql-sheet">
+      <div class="ql-example"><span>示例输入</span><strong>今天<mark>下雨</mark>，出门记得<mark>带</mark></strong><i></i></div>
+      <div class="ql-flow" role="group" aria-label="一次生成，选择任一步查看说明">
+        <div class="ql-region">模型外</div><div class="ql-region">模型内</div><div class="ql-region">模型外</div>
+        ${stages.map(([title, note], j) => `<button data-stage="${j}" aria-pressed="${j===i}">
+          <span class="ql-where">${j===0||j===4 ? "模型外" : "模型内"}</span>
+          ${svg(glyphs[j], "0 0 80 62")}<strong>${title}</strong><span>${note}</span>
+        </button>`).join("")}
+      </div>
+      <div class="ql-detail" aria-live="polite" aria-atomic="true">
+        <div class="ql-counter">0${i+1}<small> / 05</small></div>
+        <div><strong>${stages[i][2]}</strong><p>${stages[i][3]}</p></div>
+      </div>
+    </div>
+    <div class="ql-foot">
+      <span>点选流程看说明。图中不展示实际分词、概率或推理结果。</span>
+      <button class="ql-cta" data-next>下一步 · 读懂一层 ${arrow}</button>
+    </div>
+    <div class="ql-sources">${source(m)}</div>`;
+  }
+
+  const names = {linear:"Gated DeltaNet", full:"全注意力", qsa:"QSA"};
+  const labels = {linear:"更新状态", full:"全注意力", qsa:"QSA"};
+  function repeated(m) {
+    return m.pattern.length === m.layers && m.layers >= 4 && m.layers % 4 === 0 &&
+      ["full","qsa"].includes(m.pattern[3]) &&
+      m.pattern.every((kind, i) => kind === (i%4 === 3 ? m.pattern[3] : "linear"));
+  }
+  function counts(m) {
+    return Object.keys(names).map(kind => {
+      const n = m.pattern.filter(entry => entry === kind).length;
+      return n ? `${n} 层 ${names[kind]}` : "";
+    }).filter(Boolean).join("，");
+  }
+  function stripe(m, selected, group = false) {
+    const first = group ? 4 * Math.floor(selected/4) : 0;
+    const order = group ? m.pattern.slice(first, first+4) : m.pattern;
+    return `<div class="ql-stripe" role="group" aria-label="按顺序选择解码层">
+      ${order.map((kind, i) => `<button data-layer="${i+first}" data-kind="${kind}"
+        aria-pressed="${i+first===selected}">第 ${i+first+1} 层<strong>${labels[kind]}</strong></button>`
+      ).join("")}</div>`;
+  }
+  function reader(kind) {
+    if (kind === "linear") return ["Gated DeltaNet · 压缩状态",
+      "把前文信息写进一份压缩状态，另留一小段局部历史。模型和批量固定时，状态大小不随前文变长。"];
+    if (kind === "full") return ["门控全注意力 · KV 缓存",
+      "逐个参考当前和更早的位置。开启缓存时，每个位置都留下键和值（KV），前文越长，缓存越大。"];
+    if (kind === "qsa") return ["Qwen 稀疏注意力（QSA）· 选上下文块",
+      "先从长前文中挑相关的上下文块，再计算注意力。这里展示的是读法，实际选中了哪些块需要运行记录。"];
+    return ["信息不足", "当前配置没有提供足够的内部机制证据。"];
+  }
+  function processor(m) {
+    return m.experts ? ["混合专家（MoE）",
+      `路由器为每个 token 从 ${m.experts} 个专家中选 ${m.top_k} 个。另有 ${m.shared} 个共享专家也参与，最后合并输出。`] :
+      ["稠密前馈网络（Dense FFN）",
+       "对每个位置分别做变换。同一层的所有位置都用这一套网络，下一层则有自己的权重。"];
+  }
+  function explainRow(label, pair) {
+    return `<div class="ql-row"><span>${label}</span>
+      <div><strong>${pair[0]}</strong><p>${pair[1]}</p></div></div>`;
+  }
+  function advanced(m) {
+    const extra = m.ngram_extra_b;
+    const mtp = m.mtp_extra_b;
+    if (!extra || !mtp) return "";
+    return `<details class="ql-more" ${state.more ? "open" : ""}>
+      <summary>进阶 · 主体 ${m.total}B 之外还要算什么？</summary>
+      <div class="ql-extras">
+        <div><strong>语言模型主体 · ${m.total}B</strong>
+          <p>每个 token 约激活 ${m.active}B，已包含在主体内。门控残差控制信息怎样从多条路径读出、写回。</p></div>
+        <div><strong>n-gram 嵌入 · ${extra}B</strong>
+          <p>除了单独查一个 token 的向量，还能查相邻 token 组合的表示。</p></div>
+        <div><strong>多 token 预测（MTP）· ${mtp}B</strong>
+          <p>附加的预测模块，可以为后续位置提供候选。它不计入上面的解码层数。</p></div>
+      </div>
+      <p>按模型卡的取整数字合计约 ${m.total + extra + mtp}B。单个 token 的激活量无需重复相加。</p>
+    </details>`;
+  }
+  function flash() {
+    return layers(catalog.get("flash-next"));
+  }
+  function lessonName(m) {
+    const label = !site && original === m ? "当前报告匹配" : "进阶样例";
+    return `<span class="ql-identity">${label} <strong>${escape(m.name)}</strong></span>`;
+  }
+  function canOpen(m) {
+    return site ? Boolean(m.report) : original === m;
+  }
+
+  function layers(m) {
+    const isFlash = state.step === "flash";
+    const intro = isFlash ?
+      `${lessonName(m)}
+       <h1 tabindex="-1">Flash-Next <span>选了两次</span>，各选什么？</h1>
+       <p>第 4 层有两种选择。QSA 选上下文块，MoE 选专家。切到第 1 层，看哪一种选择还在。</p>` :
+      `${modelPicker(m)}
+       <h1 tabindex="-1">一层里，<span>前文怎样影响现在</span>？</h1>
+       <p>${repeated(m) ? "试试第 1 层和第 4 层。" : "按实际顺序选一层。"}先看怎样读前文，再看由谁加工。</p>`;
+    const repeat = repeated(m);
+    const layer = state.layer;
+    const block = Math.floor(layer / 4);
+    const groupSelect = repeat ? `<label>查看
+      <select data-group aria-label="选择层组">${Array.from({length:m.layers/4}, (_, i) =>
+        `<option value="${i}" ${block===i ? "selected" : ""}>第 ${i+1} 组</option>`
+      ).join("")}</select> / ${m.layers / 4} 组</label>` : "";
+    return `<div class="ql-heading">${intro}</div>
+    <div class="ql-sheet">
+      <div class="ql-groups"><span><strong>${m.layers} 层</strong> · ${counts(m)}</span>${groupSelect}</div>
+      ${stripe(m, layer, repeat)}
+      <div class="ql-focus" aria-live="polite" aria-atomic="true" data-current-layer="${layer}">
+        <strong>第 ${layer+1} 层</strong>
+        ${explainRow("读前文", reader(m.pattern[layer]))}
+        ${explainRow("加工特征", processor(m))}
+      </div>
+      ${m.pattern.includes("qsa") ? advanced(m) : `<details class="ql-more" ${state.more ? "open" : ""}>
+        <summary>两次更新怎样连起来？</summary>
+        <p>每次更新前先用归一化（Norm）调整数值尺度，再把计算结果加回原表示。这条直接传递原表示的路径叫残差连接。</p>
+      </details>`}
+    </div>
+    <div class="ql-foot">
+      <span>${isFlash ? "同为第 4 层，Qwen3.6 用全注意力，Flash-Next 按块选择。" :
+        repeat ? "每四层的读法重复，各层的权重独立。" : "各层按实际顺序串联。"}</span>
+      ${canOpen(m) ? `<button class="ql-outline" data-open-graph>看第 ${layer+1} 层结构 ${expand}</button>` : ""}
+      ${isFlash && steps.transfer ? `<button class="ql-cta" data-next>试一试 · Qwen4 ${arrow}</button>` : ""}
+      ${!isFlash && steps.compare ? `<button class="ql-cta" data-next>看 3.6 同代对照 ${arrow}</button>` : ""}
+    </div>
+    <div class="ql-sources">${source(m)}${isFlash && catalog.has("q36-35b") ? source(catalog.get("q36-35b")) : ""}</div>`;
+  }
+
+  // Comparisons are between two fixed examples. Only the site can change the
+  // underlying report. In a file the second model is always read-only.
+  function compared() {
+    return [catalog.get("q36-27b"), catalog.get("q36-35b")];
+  }
+  function chosen() {
+    const pair = compared();
+    return pair.find(m => m.id === state.choice) || pair.find(m => m === model()) || pair[0];
+  }
+  function displayed() {
+    if (site && state.step === "transfer") return q4;
+    if (site && state.step === "flash") return catalog.get("flash-next");
+    return site && state.step === "compare" ? chosen() : model();
+  }
+  function budgetValue(m) {
+    return state.budget === "active" ? m.active : m.total;
+  }
+  function controls() {
+    return `<div class="ql-switches">
+      <div class="ql-switch" role="group" aria-label="对齐两款模型的解码层">
+        ${[0,1,2,3].map(i => i + 4 * Math.floor(state.layer/4)).map(i => `<button data-layer="${i}" aria-pressed="${state.layer===i}">第 ${i+1} 层</button>`).join("")}
+      </div>
+      <div class="ql-switch" role="group" aria-label="参数口径">
+        <button data-budget="total" aria-pressed="${state.budget==="total"}">全部参数</button>
+        <button data-budget="active" aria-pressed="${state.budget==="active"}">单个 token 激活</button>
+      </div>
+    </div>`;
+  }
+  function modelTab(m) {
+    const current = chosen() === m;
+    const identity = site ? "" : original === m ? (lesson.local ? "当前配置匹配" : "当前报告") : "内置样例";
+    return `<button data-model="${escape(m.id)}" aria-pressed="${current}">
+      <strong>${escape(m.name)}</strong>${identity ? `<small>${identity}</small>` : ""}
+    </button>`;
+  }
+  function miniPattern(m) {
+    const first = 4 * Math.floor(state.layer/4);
+    const group = m.pattern.slice(first,first+4);
+    return `<span class="ql-mini" aria-hidden="true">
+      ${group.map((kind, i) =>
+        `<i data-kind="${kind}" class="${i+first===state.layer ? "ql-selected" : ""}"></i>`
+      ).join("")}
+    </span>${repeated(m) ? `3 层更新状态，1 层${labels[group[3]]} · ${m.layers/4} 组` :
+      group.map(kind => labels[kind]).join(" → ")}`;
+  }
+  function parameterBar(m, max) {
+    const value = budgetValue(m);
+    const amount = value ? `≈ ${value}B` : "未单列";
+    const caption = state.budget === "total" ? "标称总参数" : value ? `每个 token 激活 · 总量约 ${m.total}B` : "每层都使用整套 FFN";
+    return `<div class="ql-amount" aria-live="polite">
+      <strong>${amount}</strong><span>${caption}</span>
+      ${value ? `<div class="ql-meter"><i style="width:${100*value/max}%"></i></div>` :
+        '<div class="ql-no-value"></div>'}
+    </div>`;
+  }
+  function column(m, max) {
+    const attention = reader(m.pattern[state.layer])[0];
+    const experts = m.experts;
+    const feature = experts ?
+      `<strong>混合专家 MoE</strong>
+        <p>每个 token 从 ${experts} 个专家中选 ${m.top_k} 个，另加 ${m.shared} 个共享专家。</p>` :
+      "<strong>稠密 FFN · Dense</strong><p>每个 token 都经过这一层的同一套前馈网络。</p>";
+    return `<div class="ql-column" data-compare-model="${escape(m.id)}" data-chosen="${m===chosen()}">
+      ${parameterBar(m,max)}
+      <div class="ql-facts"><strong>${m.layers} 层</strong> · 每个位置 ${format(m.width)} 个数</div>
+      <div class="ql-facts"><small>读前文 · 第 ${state.layer+1} 层</small>
+        <strong>${attention}</strong><p>${miniPattern(m)}</p>
+      </div>
+      <div class="ql-facts"><small>加工特征</small>${feature}</div>
+    </div>`;
+  }
+  function compare() {
+    const pair = compared();
+    const [dense, sparse] = pair;
+    const max = Math.max(...pair.map(m => m.total));
+    const active = state.budget === "active";
+    const selected = chosen();
+    const available = site ? selected.report : selected === original;
+    const tip = active ?
+      `<strong>A${sparse.active}B 表示每个 token 约激活 ${sparse.active}B 参数。</strong>
+      ${sparse.top_k}/${sparse.experts} 只描述专家池的入选比例。共享专家、注意力、路由和输出也参与计算，不能把这个比例乘到全模型。仅凭激活量无法推算显存或速度。` :
+      `<strong>层数少，也能存下更多参数。</strong> 每个专家都是一个小型前馈网络。MoE 存下整池专家，每次只调用一部分。切到“单个 token 激活”看看 A${sparse.active}B。`;
+    return `<div class="ql-heading">
+      <h1 tabindex="-1">层数更少，<span>参数怎么更多了</span>？</h1>
+      <p>对齐同一层，看两款 Qwen3.6 怎样读前文、加工特征。1B 代表十亿个参数。</p>
+    </div>
+    <div class="ql-sheet ql-pair">
+      ${state.previousLayer ? `<p>较短的模型没有第 ${state.previousLayer+1} 层，已切到第一组对应的位置。</p>` : ""}
+      ${controls()}
+      <div class="ql-tabs" role="group" aria-label="切换对照模型">${pair.map(modelTab).join("")}</div>
+      <div class="ql-columns">${pair.map(m => column(m,max)).join("")}</div>
+      <div class="ql-tip" aria-live="polite">${tip}</div>
+      ${dense.decoder_parameters ? `<details class="ql-more" ${state.more ? "open" : ""}>
+        <summary>为什么 ${dense.total}B 报告里还有 ${(dense.decoder_parameters / 1e9).toFixed(2)}B？</summary>
+        <p>报告只加总了 ${dense.layers} 个解码层的参数。输入查表、最后一次归一化和输出打分另计。
+        ${dense.total}B 来自模型卡，结构覆盖率不能用来估算总参数。</p>
+      </details>` : ""}
+    </div>
+    <div class="ql-foot">
+      <span>${site ? "选好模型，再打开对应的层结构。" : `当前报告 · ${escape(original.name)}${available ? "" : "。内置样例仅供对照。" }`}</span>
+      ${available ? `<button class="ql-outline" data-open-graph>看 ${escape(selected.name)} 第 ${state.layer+1} 层 ${expand}</button>` : ""}
+      ${steps.flash ? `<button class="ql-cta" data-next>下一步 · Flash-Next ${arrow}</button>` : ""}
+    </div>
+    <div class="ql-sources">${pair.map(source).join("")}</div>`;
+  }
+
+
+  const answers = {
+    full:"一定是全注意力",
+    qsa:"一定是 QSA",
+    unknown:"仅凭名称无法判断"
+  };
+  function puzzleRow(m, hidden) {
+    return `<div class="ql-puzzle">
+      <strong>${escape(m.name)}</strong>
+      ${m.pattern.slice(0,4).map((kind, i) => {
+        const mask = hidden && i===3;
+        return `<div data-reader="${mask ? "hidden" : kind}">第 ${i+1} 层
+          <strong>${mask ? "？" : labels[kind]}</strong></div>`;
+      }).join("")}
+    </div>`;
+  }
+  function transfer() {
+    const before = catalog.get("q36-35b"), after = catalog.get("q4-35b");
+    const feedback = {
+      full:"全注意力是上一款的读法，名称相同不能保证这一层相同。",
+      qsa:"这款确实用 QSA，但要查结构证据才能确定，名称本身没有给出读法。",
+      unknown:"判断正确。名称里写出了参数规模，没写每一层的读法。"
+    };
+    const solution = `<div data-solution tabindex="-1" class="ql-solution">
+      <strong>仅凭名称无法判断。</strong>${feedback[state.answer] || ""}
+      ${explainRow("读前文", ["第 4 层变了",
+        `${escape(before.name)} 用门控全注意力。${escape(after.name)} 用 QSA 选择上下文块。
+          后者的 ${after.layers} 层分成 ${counts(after)}。`])}
+      ${explainRow("加工特征", ["混合专家（MoE）保持相同的入选数量",
+        `两款都是 ${after.layers} 层，宽度 ${format(after.width)}。每个 token 从 ${after.experts} 个专家中选 ${after.top_k} 个，
+          另加 ${after.shared} 个共享专家。`])}
+      ${advanced(after)}
+      <div class="ql-sources">${source(before)}${source(after)}</div>
+    </div>`;
+    return `<div class="ql-heading">
+      <h1 tabindex="-1">同样叫 ${after.total}B-A${after.active}B，<span>第 4 层也一样吗</span>？</h1>
+      <p>只看模型名，能确定 ${escape(after.name)} 在第 4 层怎样读前文吗？</p>
+    </div>
+    <div class="ql-sheet">
+      ${puzzleRow(before,false)}${puzzleRow(after,!state.revealed)}
+      ${state.revealed ? solution : `<div class="ql-answers" role="group" aria-label="选择一个判断">
+        ${Object.entries(answers).map(([key, text]) =>
+          `<button class="ql-outline" data-answer="${key}" aria-pressed="${state.answer===key}">${text}</button>`
+        ).join("")}
+      </div>`}
+    </div>
+    <div class="ql-foot">
+      ${state.revealed ? `<button class="ql-outline" data-retry>再试一次</button>
+        ${canOpen(after) ? `<button class="ql-cta" data-open-graph>看 Qwen4 第 4 层结构 ${expand}</button>` : ""}` :
+        `<span>先选一个判断，再打开结构证据。</span>
+         <button class="ql-cta" data-reveal-answer ${state.answer ? "" : "disabled"}>查看答案和证据 ${arrow}</button>`}
+    </div>`;
+  }
+
+
+  function render() {
+    const m = model();
+    if (state.step === "transfer") state.layer = 3;
+    const layerModel = state.step === "flash" ? catalog.get("flash-next") : m;
+    if (state.step !== "compare" && state.layer >= layerModel.layers) state.layer %= 4;
+    if (state.step === "compare" && state.layer >= Math.min(...compared().map(item => item.layers))) {
+      state.previousLayer = state.layer;
+      state.layer %= 4;
+    }
+    root.hidden = false;
+    html.setAttribute("data-qwen-lesson", "");
+    root.innerHTML = toolbar(displayed()) +
+      `<div class="ql-wrap ql-main" role="main">${steps[state.step].render(m)}</div>`;
+    paintTheme();
+  }
+
+  function remember(focus) {
+    state.scroll = window.scrollY;
+    state.focus = focus;
+    state.more = get(".ql-more")?.open;
+    history.replaceState(state, "");
+  }
+  function update(delta, focus) {
+    Object.assign(state, delta);
+    remember(focus);
+    render();
+    get(focus)?.focus({preventScroll:true});
+  }
+  function navigate(delta, focus) {
+    remember(focus);
+    state = {...state, ...delta, scroll:0, focus:"h1"};
+    history.pushState(state, "", "#" + state.step);
+    show();
+  }
+  function launch(withLayer) {
+    const focus = withLayer ? "[data-open-graph]" : "[data-overview-graph]";
+    if (!site) return navigate({step:"graph", internal:true, withLayer}, focus);
+    const report = displayed().report;
+    if (!report?.startsWith("./reports/")) return;
+    remember(focus);
+    const params = new URLSearchParams({back:"site", y:state.scroll, budget:state.budget, stage:state.stage});
+    params.set(withLayer ? "layer" : "selectedLayer", state.layer);
+    if (state.more) params.set("more", "1");
+    if (state.step === "transfer" && state.revealed) params.set("answer", state.answer);
+    location.assign(report + indexFile + "?" + params + "#" + state.step);
+  }
+  if (back && "ResizeObserver" in window) {
+    new ResizeObserver(([entry]) => html.style.setProperty("--ql-report-top",
+      entry.target.offsetHeight + "px")).observe(back.closest("header"));
+  }
+  function graph() {
+    html.removeAttribute("data-qwen-lesson");
+    root.hidden = true;
+    const item = state.withLayer && data.layerStrip.find(entry => entry.layer_index === state.layer);
+    const instance = item && graphViewForLayer(item);
+    back.textContent = `← 返回学习 · ${lesson.local ? "样例 " : ""}${original.name}` +
+      (instance ? ` · 第 ${state.layer + 1} 层` : "");
+    back.focus({preventScroll:true});
+    window.scrollTo(0, 0);
+    const open = () => {
+      window.dispatchEvent(new Event("resize"));
+      if (instance) openLayer(item);
+      else window.LLMVisDAG.openView("model-dag", graphView.views[0].id);
+    };
+    // The DAG registers its own DOMContentLoaded handler before this fragment.
+    if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", open, {once:true});
+    else open();
+  }
+  function show() {
+    if (state.step === "graph") return graph();
+    if (!site) closeWorkspaceDrawers();
+    render();
+    if (state.focus) get(state.focus)?.focus({preventScroll:true});
+    window.scrollTo(0, state.scroll || 0);
+  }
+  root.addEventListener("click", e => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    const key = button.dataset;
+    if ("lessonTheme" in key) return toggleTheme();
+    if ("stage" in key) return update({stage:Number(key.stage)}, `[data-stage="${key.stage}"]`);
+    if ("layer" in key) return update({layer:Number(key.layer), previousLayer:null}, `[data-layer="${key.layer}"]`);
+    if ("openGraph" in key) return launch(true);
+    if ("overviewGraph" in key) return launch(false);
+    if (key.answer) return update({answer:key.answer}, `[data-answer="${key.answer}"]`);
+    if ("revealAnswer" in key && state.answer) {
+      update({revealed:true}, "[data-solution]");
+      get("[data-solution]").scrollIntoView({block:"nearest"});
+      return;
+    }
+    if ("retry" in key) {
+      update({answer:null, revealed:false}, "[data-answer]");
+      window.scrollTo(0,0);
+      return;
+    }
+    if (key.budget) return update({budget:key.budget}, `[data-budget="${key.budget}"]`);
+    if (key.model) return update({choice:key.model}, `[data-model="${key.model}"]`);
+    if (key.step || "next" in key) {
+      const order = Object.keys(steps);
+      const step = key.step || order[order.indexOf(state.step) + 1];
+      const layer = step === "flash" ? 3 : state.layer;
+      navigate({step, layer, more:false, answer:null, revealed:false, choice:null, previousLayer:null}, key.step ? `[data-step="${key.step}"]` : "[data-next]");
+    }
+  });
+  root.addEventListener("change", e => {
+    if (e.target.matches("[data-group]"))
+      update({layer:4 * Number(e.target.value) + state.layer%4}, "[data-group]");
+    if (e.target.matches("[data-lesson-model]")) {
+      const id = e.target.value;
+      const layer = state.layer < catalog.get(id).layers ? state.layer : state.layer % 4;
+      update({model:id, layer}, "[data-lesson-model]");
+    }
+  });
+  back?.addEventListener("click", () => {
+    if (state.internal) return history.back();
+    const step = Object.hasOwn(steps,state.origin) ? state.origin : "flow";
+    if (siteReport) {
+      // The only web return destination is this deployment's own index.
+      const params = new URLSearchParams({model:original.id, layer:state.layer, budget:state.budget, stage:state.stage,
+        focus:state.withLayer ? "layer" : "overview", y:state.scroll || 0});
+      if (state.more) params.set("more", "1");
+      if (step === "transfer" && state.revealed) params.set("answer", state.answer);
+      location.assign("../../" + indexFile + "?" + params + "#" + step);
+      return;
+    }
+    navigate({step}, null);
+  });
+  function readLocation() {
+    const target = location.hash.slice(1);
+    const model = site && catalog.has(query.get("model")) ? query.get("model") : original.id;
+    const index = Number(query.get("layer") ?? query.get("selectedLayer") ?? (target === "flash" ? 3 : 0));
+    const valid = Number.isInteger(index) && index >= 0 && index < catalog.get(model).layers;
+    const withLayer = valid && query.has("layer");
+    const graph = !site && (siteReport || target === "graph" || withLayer);
+    const origin = Object.hasOwn(steps,target) ? target : withLayer ? "layers" : "flow";
+    const focus = query.get("focus") === "layer" ? "[data-open-graph]" : "[data-overview-graph]";
+    const answer = origin === "transfer" && Object.hasOwn(answers, query.get("answer")) ?
+      query.get("answer") : null;
+    return {step:graph ? "graph" : origin, origin, model, layer:valid ? index : 0,
+      answer, revealed:Boolean(answer),
+      stage:/^[0-4]$/.test(query.get("stage")) ? Number(query.get("stage")) : 2,
+      budget:query.get("budget") === "active" ? "active" : "total",
+      withLayer, scroll:Number(query.get("y")) || 0, more:query.has("more"),
+      focus:site && query.has("focus") ? focus : null};
+  }
+  history.scrollRestoration = "manual";
+  window.addEventListener("popstate", () => {
+    state = history.state || readLocation();
+    show();
+  });
+  state = history.state || readLocation();
+  history.replaceState(state, "");
+  show();
+})();
+</script>
+</body></html>
+
+<!-- llm-vis generated Pages example -->
