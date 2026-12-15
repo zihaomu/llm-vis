@@ -1,0 +1,77 @@
+name: Publish verified Qwen Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      approved_site_sha256:
+        description: "SHA-256 of the reviewed site manifest from scripts/build_pages.py"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+          persist-credentials: false
+
+      - name: Check the exact artifact before publishing
+        shell: bash
+        env:
+          APPROVED: ${{ inputs.approved_site_sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/pages
+          git archive HEAD | tar -x -C build/pages
+          echo "Static site commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          cd build/pages
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import os
+          import re
+
+          entries = sorted(Path(".").rglob("*"))
+          files = []
+          for path in entries:
+              if path.is_symlink():
+                  raise SystemExit(f"Unexpected link: {path}")
+              if path.is_dir():
+                  continue
+              if not re.fullmatch(r"(reports/[a-z0-9-]+/)?index\.html", path.as_posix()):
+                  raise SystemExit(f"Unexpected entry: {path}")
+              files.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path}\n")
+          digest = hashlib.sha256("".join(files).encode()).hexdigest()
+          if not Path("index.html").is_file() or digest != os.environ["APPROVED"]:
+              raise SystemExit(f"Unapproved Pages content: {digest}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Verified {len(files)} files, site SHA-256 {digest}", file=summary)
+          PY
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/pages/
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
