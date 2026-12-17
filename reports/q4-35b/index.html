@@ -2582,7 +2582,7 @@ pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:11px/1.45 ui-
 </head>
 <body>
 <header>
-  <div class="identity"><button type="button" class="workspace-action" lang="zh-CN" data-return-lesson>← 返回学习</button><span class="brand">LLM-Vis</span><span class="identity-divider">/</span><h1 title="config:qwen4_moe@9206ed04506e">Qwen4-35B-A3B</h1><span class="revision-label" title="Revision c93e56b88723044caa5fb44d752795e41f7a0cc8">rev c93e56b8</span></div>
+  <div class="identity"><button type="button" class="workspace-action" lang="zh-CN" data-return-lesson>← 返回学习</button><button type="button" class="workspace-action" lang="zh-CN" data-return-map>分步主图</button><span class="brand">LLM-Vis</span><span class="identity-divider">/</span><h1 title="config:qwen4_moe@9206ed04506e">Qwen4-35B-A3B</h1><span class="revision-label" title="Revision c93e56b88723044caa5fb44d752795e41f7a0cc8">rev c93e56b8</span></div>
   <div class="primary-controls">
     <label class="compact-control"><span>Scenario</span><select id="scenario-select" aria-label="Scenario"></select></label>
     <label class="compact-control"><span>Find graph or structure</span><input class="global-search" id="search" type="search" placeholder="Search graph, layer or ID" aria-label="Find graph or structure"></label>
@@ -3881,9 +3881,396 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
   #qwen-learning .ql-answers { grid-template-columns:1fr; gap:8px }
   #qwen-learning .ql-answers button { min-height:44px }
 }
-</style><div id="qwen-learning" lang="zh-CN"></div><script type="application/json" id="qwen-facts">{"mode":"site-report","current":"q4-35b","models":[{"id":"q36-27b","name":"Qwen3.6-27B","layers":64,"width":5120,"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":0,"top_k":0,"shared":0,"decoder_parameters":24353196544,"total":27,"active":null,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.6-27B/blob/1cda14dd71a3f47115850eb790f416f165da1cb5/README.md#model-overview","revision":"1cda14dd71a3f47115850eb790f416f165da1cb5","hashes":["a9d5a15c901f82fb2685b0470ffca6231a0b616f94e363bf4c95403612c2dc7b"],"report":null},{"id":"q36-35b","name":"Qwen3.6-35B-A3B","layers":40,"width":2048,"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/README.md#model-overview","revision":"345d467b117d1fd5eda9b879a5988de9ae5f47a7","hashes":["6534815bd35577fb67fbf3ccf4b30dba114b60159ca182d79fb844c3d8d7f567"],"report":null},{"id":"q38-27b","name":"Qwen3.8-27B","layers":64,"width":5120,"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":0,"top_k":0,"shared":0,"decoder_parameters":24353196544,"total":27,"active":null,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.8-27B/blob/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md#model-overview","revision":"1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0","hashes":["c5cbaecc699af08d6ed087f45068974cba1bfb457c4dc45964fdc453db0ca457","137754ebd46991bec0c0d9e660dc98256be0b20f0e825b28c95c31de6142d041"],"report":null},{"id":"q35-35b","name":"Qwen3.5-35B-A3B","layers":40,"width":2048,"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/2508b2437e382c605eb0fc52b83f5545960f6b4a/README.md#model-overview","revision":"2508b2437e382c605eb0fc52b83f5545960f6b4a","hashes":["43794fb330522d058bda1093c1f4ce1a6d7f13ea12bb1abfe4d10a428a564b2b"],"report":null},{"id":"flash-next","name":"Qwen3.8-Flash-Next","layers":48,"width":2560,"pattern":["linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa"],"experts":512,"top_k":10,"shared":1,"decoder_parameters":null,"total":125,"active":6,"ngram_extra_b":51,"mtp_extra_b":4,"source":"https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/README.md#model-overview","revision":"812d96e10a0dd82b69d749e68693698cf6c36daa","hashes":["e9b3cec7ec732a18386ce5bf8a29755ac8a45485f6d7e001187aa71241ee1083"],"report":null},{"id":"q4-35b","name":"Qwen4-35B-A3B","layers":40,"width":2048,"pattern":["linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":20,"mtp_extra_b":2,"source":"https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#model-overview","revision":"c93e56b88723044caa5fb44d752795e41f7a0cc8","hashes":["9206ed04506e12887f21ac3edc047c33d063d88d75d1c25a31db37c273b8ad52"],"report":null}],"local":true}</script><script>// All model facts come from the pinned, adapter-verified catalog.
-(() => {
-  "use strict";
+/* Both the single HTML report and the Pages guide host this same drawing. */
+body > header [data-return-map] { white-space:nowrap; font-size:13px }
+#qwen-learning [data-read-map] {
+  align-self:center; flex:none; color:var(--accent); font-weight:600; margin-left:auto;
+}
+#qwen-learning [data-map] .ql-wrap { max-width:1060px }
+#qwen-learning [data-map] .ql-bar .ql-wrap { gap:30px; min-height:64px; padding-block:8px }
+#qwen-learning [data-map-back] { min-height:38px; color:var(--soft) }
+#qwen-learning .qm-main { padding-block:clamp(18px,3.8vh,38px) 26px }
+#qwen-learning .qm-title, #qwen-learning .qm-tools, #qwen-learning .qm-layers,
+#qwen-learning .qm-sizes div, #qwen-learning .qm-kicker {
+  display:flex; align-items:center; gap:12px; justify-content:space-between;
+}
+#qwen-learning .qm-title h1 { font-size:clamp(24px,2.7vw,34px); margin:0 0 6px }
+#qwen-learning .qm-sheet {
+  margin-top:22px; display:grid; grid-template-columns:55% 45%; border-radius:18px;
+  border:1px solid var(--line); background:var(--paper); box-shadow:var(--shadow);
+}
+#qwen-learning .qm-tabs {
+  grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--line); padding:0 16px;
+}
+#qwen-learning .qm-tabs button {
+  color:var(--soft); gap:12px; border-radius:0; min-height:60px; font-weight:600;
+  border-bottom:3px solid transparent; padding-top:3px; margin-bottom:-1px;
+}
+#qwen-learning .qm-tabs b {
+  color:var(--soft); font:600 12px/26px var(--mono); border-radius:50%;
+  width:26px; text-align:center; background:var(--subtle);
+}
+#qwen-learning .qm-tabs button[aria-pressed=true] { color:var(--accent); border-color:currentColor }
+#qwen-learning .qm-tabs button[aria-pressed=true] b { background:var(--action); color:white }
+#qwen-learning .qm-canvas {
+  background:radial-gradient(var(--line) .9px,transparent 1px) center/16px 16px,var(--subtle);
+  border-right:1px solid var(--line); border-radius:0 0 0 18px; padding:16px 22px;
+  display:flex; flex-direction:column; --wire:#8090ab; --box:268px; --gap:30px; --height:60px;
+}
+#qwen-learning .qm-tools { font-size:13px; color:var(--soft); min-height:36px }
+#qwen-learning .qm-layers select { padding-block:4px; font-size:13px }
+#qwen-learning .qm-layers button { font-size:13px; color:var(--accent); font-weight:600; min-height:34px }
+#qwen-learning .qm-layers button svg { width:15px }
+#qwen-learning .qm-path { font-weight:600; letter-spacing:.05em }
+#qwen-learning .qm-path::before {
+  content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
+  background:var(--green); margin-right:7px;
+}
+#qwen-learning [data-shapes] { min-height:36px; gap:8px; font-size:13px }
+#qwen-learning [data-shapes] i {
+  display:inline-block; border-radius:14px; width:30px; background:var(--wire); padding:3px;
+}
+#qwen-learning [data-shapes] i::after {
+  content:""; display:block; width:12px; height:12px; background:white; border-radius:50%;
+}
+#qwen-learning [data-shapes][aria-pressed=true] i { background:var(--action) }
+#qwen-learning [data-shapes][aria-pressed=true] i::after { margin-left:auto }
+#qwen-learning .qm-diagram {
+  display:flex; flex-direction:column; align-items:center; flex:1; justify-content:center;
+  margin-block:16px 24px;
+}
+#qwen-learning .qm-row { width:min(94%,var(--box)); position:relative; text-align:center }
+#qwen-learning .qm-row button {
+  width:100%; height:var(--height); position:relative; gap:10px; background:var(--paper);
+  box-shadow:0 2px 4px #1d2b4507; border:1px solid var(--line); border-radius:11px; padding:0 16px;
+}
+#qwen-learning .qm-row svg { color:var(--accent); width:34px; height:30px }
+#qwen-learning .qm-row strong { font-size:15px; white-space:nowrap }
+#qwen-learning .qm-row button span { font-size:13px; color:var(--soft); margin-left:auto }
+#qwen-learning .qm-row button:is(:hover,[aria-pressed=true]) { color:var(--accent); border-color:currentColor }
+#qwen-learning .qm-row button[aria-pressed=true] {
+  background:var(--soft-accent); box-shadow:0 0 0 1px currentColor,0 0 0 5px var(--soft-accent);
+}
+#qwen-learning .qm-row button[aria-pressed=true] span { color:inherit }
+#qwen-learning .qm-end button {
+  border-radius:30px; height:40px; width:auto; padding:0 20px; color:var(--green);
+  border-color:color-mix(in srgb,var(--green) 38%, transparent); background:var(--mint);
+}
+#qwen-learning .qm-end button span { color:inherit }
+#qwen-learning .qm-edge { position:relative; margin:auto; width:1.5px; height:var(--gap); background:var(--wire) }
+#qwen-learning .qm-edge::before, #qwen-learning .qm-bypass::after {
+  content:""; position:absolute; bottom:1px; left:50%; transform:translateX(-50%);
+  border-width:7px 4.5px 0; border-style:solid; border-color:var(--wire) transparent transparent;
+}
+#qwen-learning .qm-edge code {
+  position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--soft);
+  font:500 12px/16px var(--mono); background:var(--subtle); white-space:nowrap; padding:0 3px;
+}
+#qwen-learning [data-depth="1"] .qm-canvas { --gap:48px; --height:72px; --box:294px }
+#qwen-learning [data-depth="2"] .qm-canvas { --gap:22px; --height:34px; --box:238px }
+#qwen-learning [data-depth="2"] .qm-diagram { margin-block:14px 10px }
+#qwen-learning [data-depth="2"] .qm-row button {
+  height:var(--height); border-radius:7px; padding-inline:14px;
+}
+#qwen-learning [data-depth="2"] .qm-row strong { font-size:14px }
+#qwen-learning [data-depth="2"] .qm-row span { font:500 12px var(--mono) }
+#qwen-learning [data-depth="2"] .qm-end button { border-radius:30px }
+#qwen-learning [data-depth="2"] .qm-end span { font:inherit; font-size:13px }
+#qwen-learning .qm-bypass {
+  position:absolute; right:50%; top:-12px; width:calc(50% + clamp(20px,5vw,68px));
+  height:calc(12px + 2.5 * var(--height) + 2 * var(--gap)); border:1.5px solid var(--wire);
+  border-right:none; border-radius:10px 0 0 10px; text-align:left; pointer-events:none;
+  color:var(--soft); font:550 12px/36px var(--mono); padding-left:4px;
+}
+#qwen-learning .qm-bypass::after { bottom:-4px; left:auto; right:calc(var(--box) / 2); transform:rotate(-90deg) }
+#qwen-learning .qm-bypass.qm-gated {
+  top:calc(var(--height) / 2); height:calc(2 * var(--height) + 2 * var(--gap));
+}
+#qwen-learning .qm-sum button { color:var(--accent) }
+#qwen-learning .qm-legend { font-size:12px; text-align:center }
+#qwen-learning .qm-info {
+  padding:clamp(24px,3.3vw,44px); display:flex; flex-direction:column; align-items:stretch;
+}
+#qwen-learning .qm-kicker { justify-content:start; font-weight:600; color:var(--accent); font-size:14px }
+#qwen-learning .qm-kicker i { width:20px; height:1px; background:currentColor }
+#qwen-learning .qm-info h2 {
+  margin:12px 0; font-size:clamp(20px,2.1vw,26px); line-height:1.4; font-weight:700; color:var(--ink);
+}
+#qwen-learning .qm-info p { line-height:1.85 }
+#qwen-learning .qm-sizes, #qwen-learning .qm-compare, #qwen-learning .qm-sketch {
+  background:var(--subtle); padding:16px; border-radius:12px; margin-top:22px; font-size:14px;
+}
+#qwen-learning .qm-compare div {
+  display:grid; grid-template-columns:1fr .85fr auto 1.6fr auto 1.25fr;
+  align-items:center; text-align:center; gap:4px; font-size:13px; white-space:nowrap;
+}
+#qwen-learning .qm-compare b { text-align:left; font:650 14px var(--mono) }
+#qwen-learning .qm-compare svg { width:14px }
+#qwen-learning .qm-compare div:first-child { color:var(--soft) }
+#qwen-learning .qm-compare div+div, #qwen-learning .qm-sizes div+div {
+  margin-top:12px; padding-top:12px; border-top:1px solid var(--line); color:var(--accent);
+}
+#qwen-learning .qm-sketch { text-align:center; color:var(--green) }
+#qwen-learning .qm-sketch svg { display:block; margin:0 auto 12px; width:min(280px,92%); height:74px }
+#qwen-learning .qm-sizes code { font:600 13px var(--mono); white-space:nowrap }
+#qwen-learning .qm-info .qm-note { font-size:13px; margin-top:14px }
+#qwen-learning .qm-note + .qm-note { margin-top:4px }
+#qwen-learning .qm-bottom { margin-top:auto; padding-top:24px }
+#qwen-learning .qm-info .ql-switch { margin-top:12px; align-self:start }
+#qwen-learning .qm-tools .ql-switch { background:var(--line) }
+#qwen-learning .qm-tools .ql-switch button { padding:4px 9px; font-size:13px }
+@media(max-width:960px) {
+  #qwen-learning .qm-sheet { grid-template-columns:50% 50% }
+  #qwen-learning .qm-canvas { padding:12px }
+  #qwen-learning .qm-tools, #qwen-learning .qm-layers { gap:6px; flex-wrap:wrap }
+  #qwen-learning .qm-info { padding:22px }
+  #qwen-learning .qm-compare { padding:12px }
+  #qwen-learning .qm-compare div { gap:2px; font-size:12px }
+  #qwen-learning .qm-bypass { width:calc(50% + 21px); padding-left:2px }
+  #qwen-learning .ql-detail { flex-wrap:wrap; gap:10px }
+  #qwen-learning .ql-detail > div:nth-child(2) { flex:1 0 74% }
+}
+@media(max-width:760px) {
+  #qwen-learning [data-map] .ql-brand { display:none }
+  #qwen-learning [data-map] .ql-bar .ql-wrap { gap:8px; min-height:54px }
+  #qwen-learning .qm-title { flex-wrap:wrap-reverse; gap:8px }
+  #qwen-learning .qm-tools { justify-content:center; column-gap:12px }
+  #qwen-learning .qm-info { padding:18px }
+  #qwen-learning .qm-sizes { padding:10px; font-size:13px }
+}
+@media(max-width:679px) {
+  #qwen-learning .qm-sheet { display:block; margin-top:16px }
+  #qwen-learning .qm-main > p { font-size:14px }
+  #qwen-learning .qm-tabs { padding:0 5px }
+  #qwen-learning .qm-tabs button { min-height:48px; font-size:13px; gap:5px }
+  #qwen-learning .qm-tabs b { font-size:10px; width:20px; line-height:20px }
+  #qwen-learning .qm-canvas {
+    border-right:0; border-bottom:1px solid var(--line); border-radius:0; --gap:24px; --height:50px;
+  }
+  #qwen-learning .qm-tools { justify-content:space-between }
+  #qwen-learning [data-depth="1"] .qm-canvas { --gap:32px; --height:58px }
+  #qwen-learning .qm-diagram { margin:12px 0 8px }
+  #qwen-learning .qm-bottom { padding-top:16px }
+  #qwen-learning .qm-bottom button { width:100% }
+}
+@media(max-width:440px) {
+  #qwen-learning [data-depth="2"] .qm-tools { justify-content:center }
+  #qwen-learning [data-depth="2"] .qm-canvas { --box:222px }
+  #qwen-learning .qm-info .ql-switch { align-self:stretch }
+  #qwen-learning .qm-row button { padding-inline:10px; gap:7px }
+  #qwen-learning .qm-edge code { left:6px; font-size:11px }
+  #qwen-learning .qm-compare { padding:10px 6px }
+}
+@media(max-width:360px) {
+  #qwen-learning .qm-tabs b { display:none }
+  #qwen-learning .qm-compare div { font-size:11px }
+  #qwen-learning .qm-sizes { font-size:12px }
+  #qwen-learning .qm-sizes code { font-size:11px }
+}
+</style><div id="qwen-learning" lang="zh-CN"></div><script type="application/json" id="qwen-facts">{"mode":"site-report","current":"q4-35b","models":[{"id":"q36-27b","name":"Qwen3.6-27B","layers":64,"width":5120,"vocab_size":248320,"ffn_width":17408,"residual_streams":1,"ngram_layers":[],"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":0,"top_k":0,"shared":0,"decoder_parameters":24353196544,"total":27,"active":null,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.6-27B/blob/1cda14dd71a3f47115850eb790f416f165da1cb5/README.md#model-overview","revision":"1cda14dd71a3f47115850eb790f416f165da1cb5","hashes":["a9d5a15c901f82fb2685b0470ffca6231a0b616f94e363bf4c95403612c2dc7b"],"report":null},{"id":"q36-35b","name":"Qwen3.6-35B-A3B","layers":40,"width":2048,"vocab_size":248320,"ffn_width":512,"residual_streams":1,"ngram_layers":[],"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/README.md#model-overview","revision":"345d467b117d1fd5eda9b879a5988de9ae5f47a7","hashes":["6534815bd35577fb67fbf3ccf4b30dba114b60159ca182d79fb844c3d8d7f567"],"report":null},{"id":"q38-27b","name":"Qwen3.8-27B","layers":64,"width":5120,"vocab_size":248320,"ffn_width":17408,"residual_streams":1,"ngram_layers":[],"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":0,"top_k":0,"shared":0,"decoder_parameters":24353196544,"total":27,"active":null,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.8-27B/blob/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0/README.md#model-overview","revision":"1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0","hashes":["c5cbaecc699af08d6ed087f45068974cba1bfb457c4dc45964fdc453db0ca457","137754ebd46991bec0c0d9e660dc98256be0b20f0e825b28c95c31de6142d041"],"report":null},{"id":"q35-35b","name":"Qwen3.5-35B-A3B","layers":40,"width":2048,"vocab_size":248320,"ffn_width":512,"residual_streams":1,"ngram_layers":[],"pattern":["linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full","linear","linear","linear","full"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":null,"mtp_extra_b":null,"source":"https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/2508b2437e382c605eb0fc52b83f5545960f6b4a/README.md#model-overview","revision":"2508b2437e382c605eb0fc52b83f5545960f6b4a","hashes":["43794fb330522d058bda1093c1f4ce1a6d7f13ea12bb1abfe4d10a428a564b2b"],"report":null},{"id":"flash-next","name":"Qwen3.8-Flash-Next","layers":48,"width":2560,"vocab_size":248320,"ffn_width":640,"residual_streams":4,"ngram_layers":[2],"pattern":["linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa"],"experts":512,"top_k":10,"shared":1,"decoder_parameters":null,"total":125,"active":6,"ngram_extra_b":51,"mtp_extra_b":4,"source":"https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/README.md#model-overview","revision":"812d96e10a0dd82b69d749e68693698cf6c36daa","hashes":["e9b3cec7ec732a18386ce5bf8a29755ac8a45485f6d7e001187aa71241ee1083"],"report":null},{"id":"q4-35b","name":"Qwen4-35B-A3B","layers":40,"width":2048,"vocab_size":248320,"ffn_width":512,"residual_streams":4,"ngram_layers":[2],"pattern":["linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa","linear","linear","linear","qsa"],"experts":256,"top_k":8,"shared":1,"decoder_parameters":null,"total":35,"active":3,"ngram_extra_b":20,"mtp_extra_b":2,"source":"https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md#model-overview","revision":"c93e56b88723044caa5fb44d752795e41f7a0cc8","hashes":["9206ed04506e12887f21ac3edc047c33d063d88d75d1c25a31db37c273b8ad52"],"report":null}],"local":true}</script><script>(() => {"use strict";
+  // A text-only projection of the verified model and layer views. Shapes below
+  // describe a full sequence, not a cached decode step or a measured trace.
+  function readingMap(m) {
+    const level = state.depth, n = state.layer + 1;
+    const kind = m.pattern[state.layer], multi = m.residual_streams > 1;
+    const width = m.width, stream = width * m.residual_streams;
+    const shapes = level === 2 || state.shapes;
+    const size = d => `1 × ${state.length}${d ? " × " + d : ""}`;
+    const next = n === m.layers ? "输出头" : `第 ${n+1} 层`;
+    const read = reader(kind), ffn = processor(m);
+    const branch = multi ? "门控写回" : "残差相加";
+    const layerInput = multi && n === 1 ? "从词向量复制出四路初始表示。" :
+      n === 1 ? "这里接收查表得到的词向量。" : `这里接收第 ${n-1} 层的输出。`;
+    const refresh = multi ? "把更新按不同权重写回四路表示。权重由上方的混合模块提供。" :
+      "把新算出的变化量与原来的向量逐项相加，保留一条直通路径。";
+    const extra = m.ngram_layers.includes(n)
+      ? "这一层还会引入相邻 token 组合的表示（n-gram）。" : "";
+    const ffnType = m.experts ? "MoE" : "Dense FFN";
+    const ops = {
+      input:["输入", "token 编号", "输入模型的是什么？",
+        "分词器先把文字切成片段，每个片段叫一个 token。沿着箭头进入模型的，是这串片段的编号。", 0],
+      embed:["查表取向量", "Embedding", "一个编号怎样变成特征？",
+        `每个编号从词嵌入表取出一行，共 ${format(width)} 个数。可以把每个位置想成特征图上的一个点，这一行数就像这个点的各个通道。`, width],
+      stack:["结合上下文", `解码层 × ${m.layers}`, `${m.layers} 层都在做什么？`,
+        `“今天下雨，出门记得带……”读到“带”时，模型可以用上“下雨”的信息。每一层先读前文，再加工各位置的特征。这 ${m.layers} 层依次运行，每层都有自己的权重。`, stream],
+      head:["给候选打分", "输出头", "谁给每个候选打分？",
+        `${multi ? "先把四路表示合成一路，" : "先用最终归一化调整数值尺度，"}再由输出头（LM Head）把每个位置的 ${format(width)} 个数变成 ${format(m.vocab_size)} 个词表分数。`, m.vocab_size],
+      output:["输出", "词表分数", "下一段文字从哪里来？",
+        "每个位置都有一排候选分数，叫作 logits。续写时，生成程序取最后一个位置的分数，按策略选出下一个 token，接到输入末尾。", m.vocab_size],
+      incoming:["输入", `第 ${n} 层`, "进入这一层的是什么？",
+        layerInput + `每个位置有 ${multi ? "四路特征，每路" : ""}${format(width)} 个数。`, stream],
+      read:["读前文", names[kind], "不同位置怎样交换信息？",
+        kind === "linear" ? "按顺序读入每个位置，把前文要点存进一份不断更新的状态。读到“带”时，就能用上前面“下雨”的信息。" :
+        kind === "full" ? "对每个位置，直接参考它自己和它之前的各个位置。读到“带”时，可以回看前面的“下雨”。" :
+          "把前文分成块，先选出相关的块，再在选中的范围里读信息。这里展示选择方式，实际选中了哪些块要看运行记录。", level === 1 ? stream : width],
+      process:["加工特征", ffnType, "每个位置怎样加工信息？",
+        ffn[1] + (level === 2 ? `${m.experts ? "单个路由专家" : "前馈网络"}的两条投影各有 ${format(m.ffn_width)} 个数，门控分支激活后与另一条逐项相乘，再投影回 ${format(width)} 维。` : ""),
+        level === 1 ? stream : width],
+      outgoing:["输出", `去往${next}`, "为什么形状没有变？",
+        `更新的是特征的值，位置数和每个位置的宽度都保持不变。这样${next}就能直接接收这一层的输出。`, stream],
+    };
+    for (const i of [1,2]) {
+      const target = i === 1 ? "读前文" : "加工特征";
+      ops["norm"+i] = multi
+        ? ["归一化与混合", "Mix", "四路信息怎样读出来？",
+           `为“${target}”把归一化后的四路特征混合成 ${format(width)} 维向量。旁路保留原有四路表示，稍后按权重写回。`, width]
+        : ["归一化", "RMSNorm", "先把数值调整到合适的尺度",
+           `在“${target}”之前，按位置调整向量的数值尺度。特征的个数保持不变。左边的线保留调整前的向量。`, width];
+      ops["merge"+i] = [branch, multi ? "Gate" : "Add", "为什么多了一条线？",
+        `沿左侧的线，原表示绕过了“${target}”。${refresh}这就是残差连接。`, stream];
+    }
+    const nodes = [
+      ["input","embed","stack","head","output"],
+      ["incoming","read","process","outgoing"],
+      ["incoming","norm1","read","merge1","norm2","process","merge2","outgoing"]
+    ][level];
+    const key = nodes.includes(state.pick) ? state.pick : ["stack","read","merge1"][level];
+    const index = nodes.indexOf(key), current = ops[key];
+    const titles = ["从输入到输出，数据怎么走？",`展开第 ${n} 层，先看两件事`,"沿着连线，读懂张量形状"];
+    const instructions = [
+      "像读 YOLO 的 ONNX 图一样，先找输入和输出，再沿箭头看中间的操作。",
+      "沿箭头走一遍，再切到另一层。留意哪一步在读其他位置，哪一步只看当前位置。",
+      "框里是操作，线上是数据。左边的旁路把原来的特征送到汇合处。"
+    ];
+    const controls = level ? `<div class="qm-layers">
+      <label class="ql-picker"><select aria-label="选择解码层" data-map-layer>${m.pattern.map((_,i) =>
+        `<option value="${i}" ${i===state.layer?"selected":""}>第 ${i+1} 层</option>`).join("")}</select>${svg('<path d="m7 10 5 5 5-5"/>')}</label>
+      <button data-swap-layer="${n===4?0:3}">换到第 ${n===4?1:4} 层 ${arrow}</button>
+    </div>` : '<span class="qm-path">文本路径</span>';
+    const shapeControl = shapes ? `<div class="ql-switch" role="group" aria-label="示例序列长度">
+      ${[4,8].map(t => `<button data-length="${t}" aria-pressed="${state.length===t}">${t} 个位置</button>`).join("")}</div>` : "";
+    function box(id, i) {
+      const [name, label,,, d] = ops[id], end = !i || i === nodes.length-1;
+      const merge = id.startsWith("merge");
+      const bypass = level === 2 && [1,4].includes(i);
+      const icon = {embed:glyphs[1], stack:glyphs[2], head:glyphs[3], read:glyphs[2], process:glyphs[1]}[id];
+      return `<div class="qm-row ${end ? "qm-end" : ""} ${merge ? "qm-sum" : ""}">
+        ${bypass ? `<i class="qm-bypass${multi ? " qm-gated" : ""}" aria-hidden="true">${multi ? "×4" : ""}</i>` : ""}
+        <button data-node-key="${id}" aria-pressed="${id===key}" aria-controls="qm-detail">
+          ${icon && level!==2 ? svg(icon,"0 0 80 62") : ""}
+          <strong>${name}</strong><span>${label}</span>
+        </button>
+        ${i+1 < nodes.length ? `<div class="qm-edge">${shapes ? `<code>${size(d)}</code>` : ""}</div>` : ""}
+      </div>`;
+    }
+    const sample = key==="read" ? kind : key;
+    const shape = i => `<code>${size(ops[nodes[i]][4])}</code>`;
+    const compare = level===0 ? `<div class="qm-compare">
+      <div><b>YOLO</b><span>图像</span>${arrow}<span>提取特征</span>${arrow}<span>框和类别</span></div>
+      <div><b>Qwen</b><span>编号</span>${arrow}<span>理解上下文</span>${arrow}<span>词表分数</span></div>
+    </div>` : "";
+    function hint() {
+      if (level===2) {
+        if (!key.startsWith("merge"))
+          return "注意力和前馈各画成一个框，完整图会标出能继续展开的部分。";
+        return multi ? `四路各 ${width} 维，合起来是 ${stream} 维。图中省略了权重的连线。` :
+          "两路同形状的数逐项相加，宽度保持不变。";
+      }
+      if (level===1) {
+        if (shapes && multi && (key==="read" || key==="process"))
+          return `这个框包含混合和写回。框外四路合计 ${stream} 维，框内先混合成 ${width} 维再做计算。`;
+        if (key==="read") return read[0];
+        if (key==="process") return ffn[0];
+        return "输入和输出的形状相同，内容经过了更新。";
+      }
+      if (!shapes) return key==="embed" ?
+        "对照图像里的空间位置，想一想文本里的先后位置。打开“张量形状”看每个位置有多少个数。" :
+        "这里只看文本生成。点任意方框，查看它做了什么。";
+      if (key==="head" || key==="output")
+        return `换成 ${state.length===4?8:4} 个位置试试。最后一维仍是 ${m.vocab_size}，表示每个位置的候选数，由词表大小决定。`;
+      if (key==="input") return "编号只有两维。查表后才会多出表示特征的第三维。";
+      if (key==="embed")
+        return `图像特征图常写成 N×C×H×W，H×W 表示位置数。这里用 B×T×D，B 是批量，T 是位置数，D 就像通道数，这里是 ${width}。`;
+      if (multi)
+        return `进入解码层时复制成四路。每路宽 ${width}，合计 ${stream}。在输出阶段再合并。`;
+      return `试着换成 ${state.length===4?8:4} 个位置。输入长度变了，每个位置的特征宽度仍是 ${width}。`;
+    }
+    const leg = Math.max(0, index-1);
+    const detail = shapes ? `<div class="qm-sizes">
+        <div>${index===0 ? "输入" : "来自"+ops[nodes[index-1]][0]}${shape(leg)}</div>
+        ${key.startsWith("merge") ? `<div>来自旁路<code>${size(stream)}</code></div>` : ""}
+        ${index>0 && index<nodes.length-1 ? `<div>送往${ops[nodes[index+1]][0]}${shape(index)}</div>` : ""}
+      </div>` : "";
+    return `<div data-map data-depth="${level}">
+      <div class="ql-bar"><div class="ql-wrap">
+        <div class="ql-brand">${logo} LLM-Vis</div>
+        <button data-map-back>← 返回学习</button>
+        <div class="ql-actions"><button data-lesson-theme></button>
+          <button class="ql-outline" data-full-graph>完整计算图 ${expand}</button>
+        </div>
+      </div></div>
+      <div class="ql-wrap qm-main" role="main">
+        <div class="qm-title"><h1 tabindex="-1">${titles[level]}</h1>${modelPicker(m)}</div>
+        <p>${instructions[level]}</p>
+        <div class="qm-sheet">
+          <div class="qm-tabs" role="group" aria-label="主图阅读深度">
+            ${["模型主干","展开一层","算子与张量"].map((name,i) => `<button data-depth-tab="${i}"
+                aria-pressed="${i===level}"><b>0${i+1}</b>${name}</button>`).join("")}
+          </div>
+          <div class="qm-canvas">
+            <div class="qm-tools">${controls}
+              ${level!==2 ? `<button data-shapes aria-pressed="${shapes}"><i></i>张量形状</button>` : shapeControl}
+            </div>
+            <div class="qm-diagram" role="group" aria-label="${titles[level]}">${nodes.map(box).join("")}</div>
+            ${shapes ? `<p class="qm-legend">1 条序列 × ${state.length} 个位置 × 每个位置有多少个数</p>` : ""}
+          </div>
+          <div class="qm-info" id="qm-detail" aria-live="polite">
+            <div class="qm-kicker">${level ? `第 ${n} 层` : "模型主干"}<i></i>${current[0]} · ${current[1]}</div>
+            <h2>${current[2]}</h2>
+            <p>${current[3]}</p>
+            ${shapes ? detail : level===0 && key!=="embed" ? compare : readingSketch(sample)}
+            ${shapes && level!==2 ? shapeControl : ""}
+            <p class="qm-note">${hint()}${extra && level ? " "+extra : ""}</p>
+            ${shapes ? '<p class="qm-note">位置数仅作演示，与例句的实际分词无关。</p>' : ""}
+            <div class="qm-bottom">
+              <button class="ql-cta" data-map-next>${[`展开第 ${n} 层`,"看算子和张量",`查看第 ${n} 层完整图`][level]} ${level===2?expand:arrow}</button>
+            </div>
+          </div>
+        </div>
+        <div class="ql-sources">${source(m)}<span>根据模型配置绘制的结构示意，未执行推理或导出 ONNX。</span></div>
+      </div>
+    </div>`;
+  }
+
+  function readingSketch(mode) {
+    // Show the dependency pattern only, never scores, actual blocks or routes.
+    const palette = (x,y,w,h,accent=false,opacity=1) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"
+        fill="${accent ? "var(--accent)" : "currentColor"}" opacity="${opacity}" stroke="none"/>`;
+    const line = path => `<path d="${path}"/>`;
+    const xs = [36,112,188,264];
+    let picture, caption;
+    if (mode==="embed") {
+      const grid = (x,y,r,c) => Array.from({length:r*c},(_,i)=>
+        palette(x+i%c*20,y+Math.floor(i/c)*20,17,17,i===2,i===2 ? .95 : .25)).join("");
+      picture = grid(11,4,4,4) + grid(193,4,1,5) +
+        line("M59 22v13h48 M241 22v13H190") +
+        Array.from({length:6},(_,i)=>palette(110+i*13,27,10,16,true,i===3?.36:.78)).join("");
+      caption = "图像按行列排列，文本按先后排列。每个位置都可以用一组数表示。";
+    } else if (mode==="linear") {
+      picture = xs.map((x,i)=>palette(x-22,3,44,17) + line(`M${x} 20v18`) +
+        palette(x-19,38,38,20,true,.45+i*.16) +
+        (i===3 ? line("M264 58v11")+palette(242,69,44,18) :
+          line(`M${x+19} 48h37m-5-5 5 5-5 5`))).join("");
+      caption = "每读一个位置，就更新一次压缩状态";
+    } else if (mode==="qsa") {
+      picture = [0,1,2].map(i=>palette(7+i*99,6,88,38,false,.14) +
+        [0,1,2,3].map(j=>palette(12+i*99+j*20,14,17,22,false,.69)).join("")).join("") +
+        line("M51 44v12h198V44M150 44v20") +
+        '<text x="150" y="82" fill="currentColor" text-anchor="middle" stroke="none" font-size="15">按块筛选</text>';
+      caption = "长前文分块后再选择，图中只示意分组";
+    } else {
+      const read = mode==="full";
+      picture = xs.map(x=>palette(x-22,3,44,20) +
+        line(`M${x} 23 L${read ? 264 : x} 67`) +
+        palette(x-22,67,44,20,true,read && x!==264 ? .14 : .85)).join("");
+      caption = read ? "最后一个位置可以直接参考每个可见位置" :
+        mode==="process" ? "每个位置独立加工，位置之间不连线" : "前后位置一一对应，特征值可以改变";
+    }
+    return `<div class="qm-sketch" data-sketch="${mode}">${svg(picture,"0 0 300 90")}${caption}</div>`;
+  }
+// All model facts come from the pinned, adapter-verified catalog.
   const root = document.getElementById("qwen-learning");
   const lesson = JSON.parse(document.getElementById("qwen-facts").textContent);
   const site = lesson.mode === "site";
@@ -3951,7 +4338,7 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
            ${escape(m.name)} 模型卡 ${expand}</a>` : "";
   }
   function modelPicker(m) {
-    if (!site) return `<span class="ql-identity">${lesson.local ? "本地配置 · 匹配样例" :
+    if (!site) return `<span class="ql-identity">${siteReport ? "示例模型" : lesson.local ? "本地配置 · 匹配样例" :
       "当前报告"} <strong>${escape(m.name)}</strong></span>`;
     return `<label class="ql-picker">
       <select aria-label="切换模型" data-lesson-model>${lesson.models.map(item =>
@@ -3960,7 +4347,7 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
   }
   function toolbar(m) {
     const graph = (state.step !== "transfer" || state.revealed) && (site ? m.report : true);
-    const jump = !site && ["flash","compare","transfer"].includes(state.step) ? "看原报告" : "深入看结构";
+    const jump = !site && ["flash","compare","transfer"].includes(state.step) ? "原报告主图" : "分步读主图";
     return `<div class="ql-bar"><div class="ql-wrap">
       <div class="ql-brand">${logo} LLM-Vis</div>
       <nav aria-label="学习步骤">${Object.entries(steps).map(([key, {name}], i) =>
@@ -4022,6 +4409,7 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
       <div class="ql-detail" aria-live="polite" aria-atomic="true">
         <div class="ql-counter">0${i+1}<small> / 05</small></div>
         <div><strong>${stages[i][2]}</strong><p>${stages[i][3]}</p></div>
+        ${canOpen(m) ? `<button class="ql-outline" data-read-map>像读 ONNX 图一样读 Qwen ${arrow}</button>` : ""}
       </div>
     </div>
     <div class="ql-foot">
@@ -4311,7 +4699,7 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
     }
     root.hidden = false;
     html.setAttribute("data-qwen-lesson", "");
-    root.innerHTML = toolbar(displayed()) +
+    root.innerHTML = state.step === "map" ? readingMap(m) : toolbar(displayed()) +
       `<div class="ql-wrap ql-main" role="main">${steps[state.step].render(m)}</div>`;
     paintTheme();
   }
@@ -4319,7 +4707,7 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
   function remember(focus) {
     state.scroll = window.scrollY;
     state.focus = focus;
-    state.more = get(".ql-more")?.open;
+    if (state.step !== "map") state.more = get(".ql-more")?.open;
     history.replaceState(state, "");
   }
   function update(delta, focus) {
@@ -4330,21 +4718,83 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
   }
   function navigate(delta, focus) {
     remember(focus);
-    state = {...state, ...delta, scroll:0, focus:"h1"};
+    state = {...state, scroll:0, focus:"h1", ...delta};
     history.pushState(state, "", "#" + state.step);
     show();
   }
-  function launch(withLayer) {
-    const focus = withLayer ? "[data-open-graph]" : "[data-overview-graph]";
+  const entries = {layer:"[data-open-graph]", overview:"[data-overview-graph]", read:"[data-read-map]"};
+  function openMap(via) {
+    navigate({step:"map", model:displayed().id, origin:state.step, courseY:window.scrollY,
+      via, fromCourse:true, depth:via==="layer" ? 1 : 0, pick:null, shapes:false, length:4}, entries[via]);
+  }
+  function openFull(atBottom=false) {
+    const withLayer = state.depth > 0;
+    const focus = atBottom ? "[data-map-next]" : "[data-full-graph]";
     if (!site) return navigate({step:"graph", internal:true, withLayer}, focus);
-    const report = displayed().report;
+    const report = model().report;
     if (!report?.startsWith("./reports/")) return;
+    // Course and diagram can each have their own scroll and keyboard origin.
+    state.mapY = window.scrollY;
+    state.atBottom = atBottom;
     remember(focus);
-    const params = new URLSearchParams({back:"site", y:state.scroll, budget:state.budget, stage:state.stage});
-    params.set(withLayer ? "layer" : "selectedLayer", state.layer);
+    const params = mapParams();
+    params.set("full","1");
+    location.assign(report + indexFile + "?" + params + "#" + state.origin);
+  }
+  function mapParams() {
+    const params = courseParams();
+    params.set("depth",state.depth);
+    params.set("length",state.length);
+    params.set("mapY",state.mapY || 0);
+    if (state.atBottom) params.set("bottom","1");
+    if (state.pick) params.set("node",state.pick);
+    if (state.shapes) params.set("shapes","1");
+    return params;
+  }
+  function courseParams() {
+    const params = new URLSearchParams({model:state.model, layer:state.layer, budget:state.budget,
+      stage:state.stage, focus:state.via, y:state.courseY || 0});
     if (state.more) params.set("more", "1");
-    if (state.step === "transfer" && state.revealed) params.set("answer", state.answer);
-    location.assign(report + indexFile + "?" + params + "#" + state.step);
+    if (state.origin === "transfer" && state.revealed) params.set("answer", state.answer);
+    return params;
+  }
+  function returnToCourse() {
+    if (!site && !siteReport && state.fromCourse)
+      return history.go(state.step === "graph" ? -2 : -1);
+    const step = state.origin;
+    if (siteReport) {
+      location.assign("../../" + indexFile + "?" + courseParams() + "#" + step);
+      return;
+    }
+    navigate({step, choice:state.model, fromCourse:false, internal:false,
+      focus:entries[state.via], scroll:state.courseY}, null);
+  }
+  document.querySelector("[data-return-map]")?.addEventListener("click", () => {
+    if (state.internal) return history.back();
+    if (siteReport) {
+      const params = mapParams();
+      params.set("from",state.origin);
+      location.assign("../../" + indexFile + "?" + params + "#map");
+    } else navigate({step:"map"}, null);
+  });
+  function changeDepth(depth) {
+    update({depth, pick:null}, `[data-depth-tab="${depth}"]`);
+    window.scrollTo(0,0);
+  }
+  function mapClick(key) {
+    if ("mapBack" in key) return returnToCourse();
+    if ("fullGraph" in key) return openFull();
+    if ("depthTab" in key) return changeDepth(Number(key.depthTab));
+    if ("mapNext" in key) return state.depth===2 ? openFull(true) : changeDepth(state.depth+1);
+    if ("shapes" in key) return update({shapes:!state.shapes}, "[data-shapes]");
+    if ("length" in key) return update({length:Number(key.length)}, `[data-length="${key.length}"]`);
+    if ("swapLayer" in key) return update({layer:Number(key.swapLayer), pick:"read"}, "[data-swap-layer]");
+    if ("nodeKey" in key) {
+      update({pick:key.nodeKey}, `[data-node-key="${key.nodeKey}"]`);
+      if (matchMedia("(max-width:679px)").matches) {
+        get(".qm-info p").scrollIntoView({block:"nearest"});
+      }
+    }
   }
   if (back && "ResizeObserver" in window) {
     new ResizeObserver(([entry]) => html.style.setProperty("--ql-report-top",
@@ -4382,8 +4832,10 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
     if ("lessonTheme" in key) return toggleTheme();
     if ("stage" in key) return update({stage:Number(key.stage)}, `[data-stage="${key.stage}"]`);
     if ("layer" in key) return update({layer:Number(key.layer), previousLayer:null}, `[data-layer="${key.layer}"]`);
-    if ("openGraph" in key) return launch(true);
-    if ("overviewGraph" in key) return launch(false);
+    if (state.step === "map") return mapClick(key);
+    if ("openGraph" in key) return openMap("layer");
+    if ("overviewGraph" in key) return openMap("overview");
+    if ("readMap" in key) return openMap("read");
     if (key.answer) return update({answer:key.answer}, `[data-answer="${key.answer}"]`);
     if ("revealAnswer" in key && state.answer) {
       update({revealed:true}, "[data-solution]");
@@ -4405,6 +4857,8 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
     }
   });
   root.addEventListener("change", e => {
+    if (e.target.matches("[data-map-layer]"))
+      update({layer:Number(e.target.value), pick:"read"}, "[data-map-layer]");
     if (e.target.matches("[data-group]"))
       update({layer:4 * Number(e.target.value) + state.layer%4}, "[data-group]");
     if (e.target.matches("[data-lesson-model]")) {
@@ -4413,37 +4867,33 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
       update({model:id, layer}, "[data-lesson-model]");
     }
   });
-  back?.addEventListener("click", () => {
-    if (state.internal) return history.back();
-    const step = Object.hasOwn(steps,state.origin) ? state.origin : "flow";
-    if (siteReport) {
-      // The only web return destination is this deployment's own index.
-      const params = new URLSearchParams({model:original.id, layer:state.layer, budget:state.budget, stage:state.stage,
-        focus:state.withLayer ? "layer" : "overview", y:state.scroll || 0});
-      if (state.more) params.set("more", "1");
-      if (step === "transfer" && state.revealed) params.set("answer", state.answer);
-      location.assign("../../" + indexFile + "?" + params + "#" + step);
-      return;
-    }
-    navigate({step}, null);
-  });
+  back?.addEventListener("click", returnToCourse);
   function readLocation() {
     const target = location.hash.slice(1);
     const model = site && catalog.has(query.get("model")) ? query.get("model") : original.id;
     const index = Number(query.get("layer") ?? query.get("selectedLayer") ?? (target === "flash" ? 3 : 0));
     const valid = Number.isInteger(index) && index >= 0 && index < catalog.get(model).layers;
-    const withLayer = valid && query.has("layer");
+    const selected = valid && query.has("layer");
+    const depth = /^[012]$/.test(query.get("depth")) ? Number(query.get("depth")) : selected ? 1 : 0;
+    const withLayer = depth > 0;
+    const map = target === "map" || (siteReport && !query.has("full") && target !== "graph" && !query.has("back"));
     const graph = !site && (siteReport || target === "graph" || withLayer);
-    const origin = Object.hasOwn(steps,target) ? target : withLayer ? "layers" : "flow";
-    const focus = query.get("focus") === "layer" ? "[data-open-graph]" : "[data-overview-graph]";
+    const from = target === "map" ? query.get("from") : target;
+    const origin = Object.hasOwn(steps,from) ? from : withLayer ? "layers" : "flow";
+    const via = Object.hasOwn(entries,query.get("focus")) ? query.get("focus") : withLayer ? "layer" : "overview";
     const answer = origin === "transfer" && Object.hasOwn(answers, query.get("answer")) ?
       query.get("answer") : null;
-    return {step:graph ? "graph" : origin, origin, model, layer:valid ? index : 0,
+    const courseY = Number(query.get("y")) || 0;
+    const mapY = Number(query.get("mapY")) || 0;
+    const atBottom = depth === 2 && query.has("bottom");
+    const mapFocus = atBottom ? "[data-map-next]" : "[data-full-graph]";
+    return {step:map ? "map" : graph ? "graph" : origin, origin, model, layer:valid ? index : 0,
+      via, courseY, mapY, atBottom, depth, pick:query.get("node"), shapes:query.has("shapes"), length:query.get("length")==="8" ? 8 : 4,
       answer, revealed:Boolean(answer),
       stage:/^[0-4]$/.test(query.get("stage")) ? Number(query.get("stage")) : 2,
       budget:query.get("budget") === "active" ? "active" : "total",
-      withLayer, scroll:Number(query.get("y")) || 0, more:query.has("more"),
-      focus:site && query.has("focus") ? focus : null};
+      withLayer, scroll:map ? mapY : courseY, more:query.has("more"),
+      focus:map && query.has("from") ? mapFocus : site && query.has("focus") ? entries[via] : null};
   }
   history.scrollRestoration = "manual";
   window.addEventListener("popstate", () => {
@@ -4453,8 +4903,8 @@ body > header [data-return-lesson] ~ :is(.identity-divider,.brand,.revision-labe
   state = history.state || readLocation();
   history.replaceState(state, "");
   show();
-})();
-</script>
+
+})();</script>
 </body>
 </html>
 
